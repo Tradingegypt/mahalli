@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>محلي — Mahalli | محلك. بس أذكى.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07130F;
+  --ink-soft:#16241D;
+  --paper:#F7F5EF;
+  --paper-dim:#EFEBE0;
+  --mint:#DDF5E9;
+  --mint-line:#BFE8D6;
+  --green:#16A36A;
+  --green-deep:#0E7A50;
+  --green-bright:#1FC182;
+  --lime:#C6F24E;
+  --amber:#F5A524;
+  --amber-soft:#FCEBCB;
+  --red:#E14B3F;
+  --red-soft:#FBDEDB;
+  --line:rgba(7,19,15,0.10);
+  --line-soft:rgba(7,19,15,0.06);
+  --white:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(7,19,15,0.06), 0 1px 1px rgba(7,19,15,0.04);
+  --shadow-md:0 8px 24px -8px rgba(7,19,15,0.16), 0 2px 8px -2px rgba(7,19,15,0.08);
+  --shadow-lg:0 24px 60px -16px rgba(7,19,15,0.28), 0 8px 24px -8px rgba(7,19,15,0.12);
+  --shadow-glow:0 0 0 1px rgba(22,163,106,0.15), 0 16px 48px -12px rgba(22,163,106,0.35);
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(7,19,15,0.035) 1px, transparent 0);
+  background-size:22px 22px;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+}
+::selection{background:var(--lime); color:var(--ink);}
+h1,h2,h3,h4{font-family:'IBM Plex Sans Arabic', 'Cairo', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+.mono{font-family:'IBM Plex Mono', monospace; font-feature-settings:"tnum" 1, "lnum" 1; direction:ltr; unicode-bidi:isolate;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+img{max-width:100%; display:block;}
+.wrap{max-width:1280px; margin:0 auto; padding:0 32px; position:relative; z-index:1;}
+.section{padding:140px 0; position:relative; z-index:1;}
+.section.tight{padding:96px 0;}
+@media (max-width:900px){
+  .wrap{padding:0 20px;}
+  .section{padding:88px 0;}
+  .section.tight{padding:64px 0;}
+}
+
+/* ---------- Utility ---------- */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+  letter-spacing:0.06em; color:var(--green-deep);
+  background:var(--mint); border:1px solid var(--mint-line);
+  padding:6px 14px; border-radius:999px; margin-bottom:24px;
+  direction:rtl;
+}
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--green); flex-shrink:0;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:15px 28px; border-radius:12px; font-weight:700; font-size:16px;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .2s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--ink); color:var(--paper); box-shadow:var(--shadow-md);}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg);}
+.btn-green{background:var(--green); color:#fff; box-shadow:0 8px 24px -8px rgba(22,163,106,0.5);}
+.btn-green:hover{transform:translateY(-2px); background:var(--green-deep);}
+.btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+.btn-ghost:hover{background:rgba(7,19,15,0.04); border-color:rgba(7,19,15,0.2);}
+.btn-sm{padding:10px 18px; font-size:14px; border-radius:10px;}
+.btn:active{transform:scale(0.97);}
+.card{
+  background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+.tag{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+  font-size:12.5px; font-weight:700; font-family:'IBM Plex Mono',monospace;
+}
+.tag-good{background:var(--mint); color:var(--green-deep);}
+.tag-low{background:var(--amber-soft); color:#8a5a0d;}
+.tag-critical{background:var(--red-soft); color:var(--red);}
+
+/* ---------- Nav ---------- */
+.navbar{
+  position:fixed; top:0; inset-inline:0; z-index:200;
+  padding:16px 0;
+  transition:padding .3s var(--ease), background .3s var(--ease);
+}
+.navbar.scrolled{padding:10px 0;}
+.nav-inner{
+  max-width:1280px; margin:0 auto; padding:0 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(247,245,239,0.72);
+  backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid var(--line-soft);
+  border-radius:18px;
+  padding:10px 18px;
+  box-shadow:0 4px 24px -8px rgba(7,19,15,0.08);
+  transition:all .3s var(--ease);
+}
+.navbar.scrolled .nav-inner{box-shadow:0 8px 32px -8px rgba(7,19,15,0.14);}
+.nav-logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; font-family:'IBM Plex Sans Arabic';}
+.nav-logo .mark{width:30px; height:30px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center;}
+.nav-logo .mark svg{width:16px;height:16px;}
+.nav-links{display:flex; align-items:center; gap:6px;}
+.nav-links a{padding:9px 14px; border-radius:10px; font-size:14.5px; font-weight:600; color:var(--ink-soft); transition:background .2s, color .2s;}
+.nav-links a:hover{background:rgba(7,19,15,0.06); color:var(--ink);}
+.nav-cta-group{display:flex; align-items:center; gap:8px;}
+@media (max-width:980px){ .nav-links{display:none;} }
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:170px 0 100px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+@media (max-width:1080px){ .hero-grid{grid-template-columns:1fr; gap:64px;} }
+.hero-eyebrow-trust{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--ink-soft); font-weight:600; margin-top:28px;}
+.hero-eyebrow-trust svg{width:15px;height:15px; flex-shrink:0; color:var(--green);}
+.hero h1{
+  font-size:clamp(46px, 6.2vw, 84px);
+  color:var(--ink);
+}
+.hero h1 .accent{color:var(--green);}
+.hero p.lead{
+  font-size:19px; line-height:1.75; color:var(--ink-soft); max-width:520px; margin-top:24px; font-weight:500;
+}
+.hero-ctas{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+
+/* Hero visual: floating dashboard */
+.hero-visual{position:relative; height:600px;}
+@media (max-width:1080px){ .hero-visual{height:480px; margin-top:8px;} }
+@media (max-width:560px){ .hero-visual{height:420px;} }
+.hv-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:340px; background:var(--ink); border-radius:24px; padding:22px;
+  box-shadow:var(--shadow-lg);
+  color:var(--paper);
+  z-index:5;
+}
+.hv-center .hv-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.hv-center .hv-store{font-size:13px; font-weight:700; color:rgba(247,245,239,0.6);}
+.hv-live{display:flex; align-items:center; gap:6px; font-family:'IBM Plex Mono'; font-size:11px; color:var(--green-bright); font-weight:600;}
+.hv-live .pulse{width:6px; height:6px; border-radius:50%; background:var(--green-bright); animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(31,193,130,0.6);} 50%{opacity:0.6;} 70%{box-shadow:0 0 0 6px rgba(31,193,130,0);}}
+.hv-big-num{font-family:'IBM Plex Mono'; font-size:34px; font-weight:700; line-height:1;}
+.hv-big-label{font-size:13px; color:rgba(247,245,239,0.55); margin-top:6px; font-weight:600;}
+.hv-delta{display:inline-flex; align-items:center; gap:4px; margin-top:10px; font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--lime); font-weight:600;}
+.hv-mini-chart{display:flex; align-items:flex-end; gap:4px; height:44px; margin-top:18px;}
+.hv-mini-chart .bar{flex:1; background:linear-gradient(to top, var(--green), var(--green-bright)); border-radius:3px 3px 0 0; opacity:0.85;}
+.hv-ticker{margin-top:16px; padding-top:14px; border-top:1px solid rgba(247,245,239,0.12); font-family:'IBM Plex Mono'; font-size:11.5px; color:rgba(247,245,239,0.7); height:16px; overflow:hidden; position:relative;}
+.hv-ticker span{position:absolute; inset-inline:0; opacity:0; transform:translateY(6px); transition:opacity .4s, transform .4s;}
+.hv-ticker span.show{opacity:1; transform:translateY(0);}
+
+.float-card{
+  position:absolute; background:#fff; border-radius:16px; padding:14px 16px;
+  box-shadow:var(--shadow-md); border:1px solid var(--line-soft);
+  animation:float 6s ease-in-out infinite;
+  z-index:4;
+}
+.float-card .fc-label{font-size:11.5px; color:var(--ink-soft); font-weight:700; margin-bottom:4px;}
+.float-card .fc-value{font-family:'IBM Plex Mono'; font-size:19px; font-weight:700; color:var(--ink);}
+.float-card .fc-sub{font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; margin-top:3px;}
+.fc1{top:2%; right:2%; animation-delay:0s;}
+.fc2{bottom:14%; right:-2%; animation-delay:1.2s;}
+.fc3{top:8%; left:0%; animation-delay:2.1s;}
+.fc4{bottom:0%; left:6%; animation-delay:0.6s;}
+.fc5{top:44%; left:-6%; animation-delay:1.8s;}
+@media (max-width:1080px){ .fc5{display:none;} .fc3{left:-2%;} .fc1{right:-4%;} }
+@media (max-width:560px){ .fc2,.fc3{display:none;} .float-card{padding:10px 12px;} .float-card .fc-value{font-size:15px;} }
+@keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+
+/* ---------- Section headers ---------- */
+.sec-head{max-width:680px; margin-bottom:64px;}
+.sec-head.center{margin-inline:auto; text-align:center;}
+.sec-head h2{font-size:clamp(32px,4vw,52px); color:var(--ink);}
+.sec-head p{font-size:17px; color:var(--ink-soft); margin-top:16px; line-height:1.7; font-weight:500;}
+.dark .sec-head h2, .dark .sec-head p{color:var(--paper);}
+.dark .sec-head p{color:rgba(247,245,239,0.65);}
+
+/* ---------- Paper to Data ---------- */
+.transform-wrap{
+  display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:center;
+}
+@media (max-width:900px){ .transform-wrap{grid-template-columns:1fr;} }
+.transform-arrow{display:flex; align-items:center; justify-content:center; padding:0 24px;}
+.transform-arrow svg{width:32px; height:32px; color:var(--green);}
+@media (max-width:900px){ .transform-arrow{transform:rotate(90deg); padding:24px 0;} }
+.paper-side{
+  background:#EFE7D3;
+  background-image:
+    repeating-linear-gradient(var(--paper-dim) 0 27px, rgba(7,19,15,0.08) 27px 28px);
+  border:1px solid #DCD2B4; border-radius:var(--r-lg);
+  padding:36px 32px; position:relative; box-shadow:var(--shadow-sm);
+  font-family:'IBM Plex Sans Arabic';
+}
+.paper-side::before{content:''; position:absolute; inset-inline-start:26px; top:20px; bottom:20px; width:2px; background:var(--red); opacity:0.35;}
+.paper-side .p-item{padding:4px 0 4px 40px; padding-inline-start:40px; font-size:16px; color:#4a4030; font-weight:600; position:relative;}
+.paper-side .p-item::before{content:'✎'; position:absolute; inset-inline-start:0; opacity:0.5;}
+.data-side{padding:8px;}
+.dcard{background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-md); padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:space-between;}
+.dcard .dc-icon{width:36px; height:36px; border-radius:10px; background:var(--mint); display:flex; align-items:center; justify-content:center; color:var(--green-deep);}
+.dcard .dc-label{font-size:14px; font-weight:700; color:var(--ink);}
+.dcard .dc-val{font-family:'IBM Plex Mono'; font-weight:700; color:var(--green-deep);}
+
+/* ---------- Live POS Simulation ---------- */
+.pos-shell{
+  background:var(--ink); border-radius:var(--r-xl); padding:8px; box-shadow:var(--shadow-lg);
+}
+.pos-inner{background:#0D1F17; border-radius:20px; padding:32px; color:var(--paper);}
+.pos-header{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:28px; flex-wrap:wrap; gap:16px;}
+.pos-store-name{font-size:22px; font-weight:800; font-family:'IBM Plex Sans Arabic';}
+.pos-store-loc{font-size:13px; color:rgba(247,245,239,0.5); margin-top:4px; font-weight:600;}
+.pos-stats{display:flex; gap:28px; flex-wrap:wrap;}
+.pos-stat{text-align:center;}
+.pos-stat .ps-val{font-family:'IBM Plex Mono'; font-size:24px; font-weight:700; color:var(--lime);}
+.pos-stat .ps-label{font-size:11.5px; color:rgba(247,245,239,0.5); font-weight:600; margin-top:2px;}
+.pos-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px;}
+@media (max-width:760px){ .pos-grid{grid-template-columns:repeat(2,1fr);} }
+.pos-tile{
+  background:rgba(247,245,239,0.06); border:1px solid rgba(247,245,239,0.1); border-radius:16px;
+  padding:16px; cursor:pointer; transition:all .2s var(--ease-soft); position:relative; overflow:hidden;
+}
+.pos-tile:hover{background:rgba(22,163,106,0.15); border-color:var(--green); transform:translateY(-3px);}
+.pos-tile:active{transform:scale(0.96);}
+.pos-tile.flash{animation:tileFlash .5s;}
+@keyframes tileFlash{0%{background:var(--green); border-color:var(--green);} 100%{background:rgba(247,245,239,0.06);}}
+.pos-tile .pt-emoji{font-size:26px; margin-bottom:8px;}
+.pos-tile .pt-name{font-size:14px; font-weight:700; margin-bottom:4px;}
+.pos-tile .pt-price{font-family:'IBM Plex Mono'; font-size:13px; color:var(--lime); font-weight:600;}
+.pos-tile .pt-stock{font-family:'IBM Plex Mono'; font-size:10.5px; color:rgba(247,245,239,0.4); margin-top:6px;}
+.pos-tile .pt-plus{
+  position:absolute; top:10px; left:10px; width:22px; height:22px; border-radius:50%;
+  background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+  opacity:0; transform:scale(0.6); transition:all .2s;
+}
+.pos-tile:hover .pt-plus{opacity:1; transform:scale(1);}
+.pos-cart{background:rgba(247,245,239,0.04); border:1px dashed rgba(247,245,239,0.18); border-radius:16px; padding:18px; min-height:64px;}
+.pos-cart-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.pos-cart-head span:first-child{font-size:13px; font-weight:700; color:rgba(247,245,239,0.6);}
+.pos-cart-empty{font-size:13.5px; color:rgba(247,245,239,0.35); text-align:center; padding:12px 0;}
+.pos-cart-item{display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:14px; border-bottom:1px solid rgba(247,245,239,0.06);}
+.pos-cart-item:last-child{border:none;}
+.pos-cart-item .ci-name{font-weight:600;}
+.pos-cart-item .ci-right{display:flex; align-items:center; gap:10px;}
+.pos-cart-item .ci-qty{font-family:'IBM Plex Mono'; color:rgba(247,245,239,0.5); font-size:12.5px;}
+.pos-cart-item .ci-price{font-family:'IBM Plex Mono'; color:var(--lime); font-weight:600;}
+.pos-footer{display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:16px; flex-wrap:wrap;}
+.pos-total{font-family:'IBM Plex Mono'; font-size:26px; font-weight:700;}
+.pos-total span{font-size:13px; color:rgba(247,245,239,0.5); font-family:'Cairo'; display:block; font-weight:600;}
+.toast-zone{position:fixed; bottom:24px; inset-inline:0; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:999; pointer-events:none; padding:0 16px;}
+.toast{
+  background:var(--ink); color:var(--paper); padding:13px 22px; border-radius:14px; box-shadow:var(--shadow-lg);
+  font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:10px;
+  transform:translateY(20px); opacity:0; transition:all .35s var(--ease); max-width:92vw;
+}
+.toast.show{transform:translateY(0); opacity:1;}
+.toast .t-icon{color:var(--green-bright); flex-shrink:0;}
+.toast.warn .t-icon{color:var(--amber);}
+
+/* ---------- Inventory table ---------- */
+.inv-table-wrap{background:#fff; border-radius:var(--r-lg); border:1px solid var(--line-soft); box-shadow:var(--shadow-sm); overflow:hidden;}
+.inv-table{width:100%; border-collapse:collapse;}
+.inv-table th{
+  text-align:right; padding:16px 20px; font-size:12.5px; color:var(--ink-soft); font-weight:700;
+  background:var(--paper-dim); border-bottom:1px solid var(--line);
+  font-family:'IBM Plex Mono'; letter-spacing:0.02em;
+}
+.inv-table td{padding:18px 20px; border-bottom:1px solid var(--line-soft); font-size:14.5px; font-weight:600;}
+.inv-table tr:last-child td{border-bottom:none;}
+.inv-table tr{transition:background .2s;}
+.inv-table tbody tr:hover{background:var(--paper-dim);}
+.inv-bar-track{width:80px; height:6px; background:var(--paper-dim); border-radius:4px; overflow:hidden; display:inline-block; vertical-align:middle; margin-inline-start:10px;}
+.inv-bar-fill{height:100%; border-radius:4px;}
+.inv-prod{display:flex; align-items:center; gap:10px;}
+.inv-prod .ip-dot{width:8px; height:8px; border-radius:2px; flex-shrink:0;}
+
+/* ---------- AI panel ---------- */
+.ai-panel{
+  background:linear-gradient(160deg, var(--ink) 0%, #0D2318 100%);
+  border-radius:var(--r-xl); padding:44px; color:var(--paper); position:relative; overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.ai-panel::before{
+  content:''; position:absolute; top:-40%; right:-10%; width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(198,242,78,0.12) 0%, transparent 70%); pointer-events:none;
+}
+.ai-badge{display:inline-flex; align-items:center; gap:8px; background:rgba(198,242,78,0.12); border:1px solid rgba(198,242,78,0.3); color:var(--lime); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:700; font-family:'IBM Plex Mono'; margin-bottom:24px;}
+.ai-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; position:relative; z-index:1;}
+@media (max-width:900px){ .ai-grid{grid-template-columns:1fr; gap:32px;} }
+.ai-product-name{font-size:26px; font-weight:800; margin-bottom:20px;}
+.ai-metric-row{display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid rgba(247,245,239,0.1);}
+.ai-metric-row .am-label{font-size:14px; color:rgba(247,245,239,0.55); font-weight:600;}
+.ai-metric-row .am-val{font-family:'IBM Plex Mono'; font-weight:700; font-size:16px;}
+.ai-metric-row .am-val.highlight{color:var(--amber);}
+.ai-suggest-box{background:rgba(247,245,239,0.05); border:1px solid rgba(198,242,78,0.25); border-radius:16px; padding:24px; text-align:center;}
+.ai-suggest-box .as-label{font-size:13px; color:rgba(247,245,239,0.5); font-weight:600; margin-bottom:10px;}
+.ai-suggest-box .as-action{font-size:28px; font-weight:800; color:var(--lime); margin-bottom:14px;}
+.ai-suggest-box .as-detail{display:flex; justify-content:space-around; margin-top:16px; padding-top:16px; border-top:1px solid rgba(247,245,239,0.1);}
+.ai-suggest-box .as-detail div{text-align:center;}
+.ai-suggest-box .as-detail .asd-val{font-family:'IBM Plex Mono'; font-weight:700; font-size:15px;}
+.ai-suggest-box .as-detail .asd-label{font-size:11px; color:rgba(247,245,239,0.45); margin-top:2px;}
+.ai-buttons{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; justify-content:center;}
+.ai-flow{display:flex; align-items:center; justify-content:center; gap:0; margin-top:24px; opacity:0; max-height:0; overflow:hidden; transition:all .5s var(--ease);}
+.ai-flow.show{opacity:1; max-height:100px; margin-top:24px;}
+.ai-flow-node{background:rgba(247,245,239,0.08); border-radius:12px; padding:10px 16px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+.ai-flow-line{flex:1; height:2px; background:linear-gradient(to left, var(--green-bright), transparent); position:relative; min-width:30px; margin:0 4px;}
+.ai-flow-line .dot-travel{position:absolute; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--lime); animation:travel 1.5s linear infinite;}
+@keyframes travel{0%{right:0;} 100%{right:100%;}}
+
+/* ---------- Distributor cards / marketplace ---------- */
+.dist-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+@media (max-width:900px){ .dist-grid{grid-template-columns:1fr;} }
+.dist-card{background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-lg); padding:24px; box-shadow:var(--shadow-sm); transition:all .25s var(--ease);}
+.dist-card:hover{box-shadow:var(--shadow-md); transform:translateY(-4px); border-color:var(--mint-line);}
+.dist-card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;}
+.dist-name{font-size:17px; font-weight:800;}
+.dist-dist{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--ink-soft); margin-top:4px; font-weight:600;}
+.dist-avatar{width:44px; height:44px; border-radius:12px; background:var(--mint); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+.dist-stats{display:flex; flex-direction:column; gap:9px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line-soft);}
+.dist-stat-row{display:flex; justify-content:space-between; font-size:13.5px;}
+.dist-stat-row span:first-child{color:var(--ink-soft); font-weight:600;}
+.dist-stat-row span:last-child{font-family:'IBM Plex Mono'; font-weight:700;}
+
+.basket-compare{margin-top:48px; background:var(--mint); border-radius:var(--r-xl); padding:36px; border:1px solid var(--mint-line);}
+.basket-items{display:flex; gap:20px; flex-wrap:wrap; margin-bottom:24px;}
+.basket-item-chip{background:#fff; border-radius:12px; padding:10px 16px; font-size:13.5px; font-weight:700; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:8px;}
+.basket-item-chip .bic-qty{font-family:'IBM Plex Mono'; color:var(--green-deep); font-weight:700;}
+.basket-offers{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media (max-width:760px){ .basket-offers{grid-template-columns:1fr;} }
+.offer-card{background:#fff; border-radius:16px; padding:20px; text-align:center; border:2px solid transparent; transition:all .25s var(--ease); cursor:pointer;}
+.offer-card.best{border-color:var(--green); box-shadow:0 8px 24px -8px rgba(22,163,106,0.3);}
+.offer-card:hover{transform:translateY(-3px);}
+.offer-card .oc-name{font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-bottom:8px;}
+.offer-card .oc-price{font-family:'IBM Plex Mono'; font-size:24px; font-weight:800;}
+.offer-card.best .oc-price{color:var(--green-deep);}
+.offer-card .oc-badge{display:inline-block; margin-top:8px; font-size:11px; font-weight:700; color:var(--green-deep); background:var(--mint); padding:3px 10px; border-radius:999px;}
+.savings-highlight{text-align:center; margin-top:24px; font-size:22px; font-weight:800; color:var(--green-deep);}
+
+/* ---------- Map ---------- */
+.map-shell{background:#0D2318; border-radius:var(--r-xl); padding:8px; box-shadow:var(--shadow-lg); position:relative;}
+.map-inner{background:#0A1C13; border-radius:20px; padding:40px; min-height:480px; position:relative; overflow:hidden;}
+.map-inner svg{width:100%; height:auto; display:block;}
+.map-area-label{font-family:'IBM Plex Mono'; font-size:11px; fill:rgba(247,245,239,0.35); font-weight:600;}
+.map-legend{display:flex; gap:24px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
+.map-legend-item{display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(247,245,239,0.6); font-weight:600;}
+.map-order-track{
+  position:absolute; bottom:20px; right:20px; left:20px; background:rgba(13,31,23,0.9); backdrop-filter:blur(8px);
+  border:1px solid rgba(247,245,239,0.1); border-radius:14px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  font-size:13px; color:var(--paper); font-weight:600;
+}
+@media (max-width:700px){ .map-order-track{position:static; margin-top:20px;} }
+
+/* ---------- Credit / Shokak ---------- */
+.credit-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:28px;}
+@media (max-width:900px){ .credit-grid{grid-template-columns:1fr;} }
+.customer-row{
+  display:flex; align-items:center; justify-content:space-between; padding:18px 20px;
+  border-bottom:1px solid var(--line-soft); gap:12px; flex-wrap:wrap;
+}
+.customer-row:last-child{border-bottom:none;}
+.customer-left{display:flex; align-items:center; gap:14px;}
+.cust-avatar{width:42px; height:42px; border-radius:50%; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink-soft); flex-shrink:0;}
+.cust-name{font-weight:700; font-size:15px;}
+.cust-due{font-size:12px; color:var(--ink-soft); margin-top:2px; font-weight:600;}
+.cust-amount{font-family:'IBM Plex Mono'; font-weight:700; font-size:17px; color:var(--red);}
+.customer-actions{display:flex; gap:8px;}
+.icon-btn{width:34px; height:34px; border-radius:9px; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; transition:all .2s;}
+.icon-btn:hover{background:var(--mint); color:var(--green-deep);}
+.icon-btn svg{width:16px; height:16px;}
+.credit-summary-card{padding:26px; margin-bottom:16px;}
+.credit-summary-card .cs-label{font-size:13.5px; color:var(--ink-soft); font-weight:700; margin-bottom:8px;}
+.credit-summary-card .cs-val{font-family:'IBM Plex Mono'; font-size:32px; font-weight:800;}
+.credit-summary-card.red .cs-val{color:var(--red);}
+.credit-summary-card.green .cs-val{color:var(--green-deep);}
+
+/* ---------- Morning briefing ---------- */
+.brief-card{
+  max-width:520px; margin:0 auto; background:#fff; border-radius:var(--r-xl); box-shadow:var(--shadow-lg);
+  overflow:hidden; border:1px solid var(--line-soft);
+}
+.brief-header{background:linear-gradient(135deg, var(--green), var(--green-deep)); padding:32px 30px; color:#fff;}
+.brief-header h3{font-size:24px; margin-bottom:6px;}
+.brief-header p{font-size:13.5px; opacity:0.85; font-weight:600;}
+.brief-body{padding:28px 30px;}
+.brief-row{display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--line-soft); font-size:15px;}
+.brief-row:last-of-type{border-bottom:none;}
+.brief-row .br-label{color:var(--ink-soft); font-weight:600; display:flex; align-items:center; gap:8px;}
+.brief-row .br-val{font-family:'IBM Plex Mono'; font-weight:700;}
+.brief-alert{background:var(--amber-soft); border-radius:12px; padding:12px 16px; margin:14px 0; font-size:13.5px; font-weight:700; color:#8a5a0d; display:flex; align-items:center; gap:8px;}
+.brief-footer{padding:20px 30px; background:var(--paper-dim);}
+
+/* ---------- Distributor dashboard ---------- */
+.dist-dash-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:40px;}
+@media (max-width:900px){ .dist-dash-grid{grid-template-columns:repeat(2,1fr);} }
+.metric-card{padding:22px; text-align:right;}
+.metric-card .mc-label{font-size:12.5px; color:var(--ink-soft); font-weight:700; margin-bottom:8px;}
+.metric-card .mc-val{font-family:'IBM Plex Mono'; font-size:24px; font-weight:800;}
+.incoming-order{
+  display:flex; align-items:center; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--line-soft); flex-wrap:wrap; gap:14px;
+}
+.incoming-order:last-child{border-bottom:none;}
+.io-left{display:flex; align-items:center; gap:16px;}
+.io-icon{width:46px; height:46px; border-radius:12px; background:var(--mint); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+.io-name{font-weight:700; font-size:15.5px;}
+.io-meta{font-size:12.5px; color:var(--ink-soft); font-weight:600; margin-top:2px; font-family:'IBM Plex Mono';}
+.io-right{display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
+.io-price{font-family:'IBM Plex Mono'; font-weight:800; font-size:17px;}
+.io-actions{display:flex; gap:8px;}
+
+/* ---------- Clustering ---------- */
+.cluster-visual{position:relative; height:380px; background:var(--mint); border-radius:var(--r-xl); overflow:hidden; margin-bottom:32px; border:1px solid var(--mint-line);}
+.cluster-visual svg{width:100%; height:100%;}
+.route-list{background:#fff; border-radius:var(--r-lg); padding:8px; border:1px solid var(--line-soft); box-shadow:var(--shadow-sm);}
+.route-step{display:flex; align-items:center; gap:16px; padding:16px 20px; border-bottom:1px solid var(--line-soft);}
+.route-step:last-child{border-bottom:none;}
+.route-num{width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:700; font-size:13px; flex-shrink:0;}
+.route-name{font-weight:700; font-size:15px;}
+
+/* ---------- Flywheel ---------- */
+.flywheel{position:relative; width:100%; max-width:640px; margin:0 auto; aspect-ratio:1;}
+.fw-node{
+  position:absolute; background:rgba(247,245,239,0.06); border:1px solid rgba(198,242,78,0.25); border-radius:14px;
+  padding:12px 18px; font-size:13px; font-weight:700; color:var(--paper); white-space:nowrap;
+  transform:translate(-50%,-50%);
+}
+.fw-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:120px; height:120px; border-radius:50%;
+  background:radial-gradient(circle, var(--green) 0%, var(--green-deep) 100%); display:flex; align-items:center; justify-content:center;
+  text-align:center; color:#fff; font-weight:800; font-size:14px; box-shadow:0 0 60px rgba(22,163,106,0.5); padding:10px;
+}
+
+/* ---------- Impact metrics ---------- */
+.impact-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:20px;}
+@media (max-width:1000px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+.impact-card{text-align:center; padding:8px;}
+.impact-num{font-family:'IBM Plex Mono'; font-size:clamp(32px,4vw,48px); font-weight:800; color:var(--ink);}
+.impact-label{font-size:14px; color:var(--ink-soft); font-weight:700; margin-top:8px;}
+
+/* ---------- Owner analytics chart ---------- */
+.chart-card{padding:32px;}
+.chart-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+.chart-head h4{font-size:17px; font-weight:800;}
+.bar-chart{display:flex; align-items:flex-end; gap:14px; height:220px; padding-top:20px;}
+.bar-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:10px; height:100%; justify-content:flex-end;}
+.bar-col .bc-bar{width:100%; max-width:44px; background:linear-gradient(to top, var(--green), var(--green-bright)); border-radius:8px 8px 0 0; position:relative; transition:height 1s var(--ease);}
+.bar-col .bc-val{font-family:'IBM Plex Mono'; font-size:11.5px; font-weight:700; color:var(--ink-soft); position:absolute; top:-22px; left:50%; transform:translateX(-50%); white-space:nowrap;}
+.bar-col .bc-label{font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+.stat-mini-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px;}
+@media (max-width:700px){ .stat-mini-grid{grid-template-columns:1fr 1fr;} }
+.stat-mini{padding:16px; background:var(--paper-dim); border-radius:14px;}
+.stat-mini .sm-label{font-size:12px; color:var(--ink-soft); font-weight:700;}
+.stat-mini .sm-val{font-family:'IBM Plex Mono'; font-size:18px; font-weight:800; margin-top:4px;}
+
+/* ---------- Full Dashboard (/demo) ---------- */
+.demo-app{display:none;}
+.demo-app.active{display:block;}
+.dash-shell{min-height:100vh; background:var(--paper-dim);}
+.dash-layout{display:flex;}
+.dash-sidebar{
+  width:250px; background:var(--ink); color:var(--paper); min-height:100vh; padding:24px 16px; position:sticky; top:0;
+  display:flex; flex-direction:column; flex-shrink:0;
+}
+.dash-sidebar-logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; padding:0 8px 28px; font-family:'IBM Plex Sans Arabic';}
+.dash-nav-item{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; font-size:14.5px; font-weight:600;
+  color:rgba(247,245,239,0.65); margin-bottom:2px; transition:all .2s; cursor:pointer;
+}
+.dash-nav-item svg{width:18px; height:18px; flex-shrink:0;}
+.dash-nav-item:hover{background:rgba(247,245,239,0.06); color:var(--paper);}
+.dash-nav-item.active{background:var(--green); color:#fff;}
+.dash-sidebar-bottom{margin-top:auto; padding-top:16px; border-top:1px solid rgba(247,245,239,0.1);}
+.dash-main{flex:1; padding:28px 32px; min-width:0;}
+.dash-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:16px;}
+.dash-greeting h2{font-size:24px;}
+.dash-greeting p{font-size:13.5px; color:var(--ink-soft); font-weight:600; margin-top:4px; display:flex; align-items:center; gap:8px;}
+.status-dot{width:8px; height:8px; border-radius:50%; background:var(--green); display:inline-block;}
+.cmdk-btn{
+  display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 16px;
+  font-size:13.5px; color:var(--ink-soft); font-weight:600; box-shadow:var(--shadow-sm); min-width:220px;
+}
+.cmdk-btn kbd{font-family:'IBM Plex Mono'; background:var(--paper-dim); padding:2px 7px; border-radius:6px; font-size:11.5px; margin-inline-start:auto; border:1px solid var(--line);}
+.dash-cards-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:28px;}
+@media (max-width:1100px){ .dash-cards-grid{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:700px){ .dash-cards-grid{grid-template-columns:repeat(2,1fr);} }
+.dash-stat-card{padding:20px;}
+.dash-stat-card .dsc-icon{width:36px; height:36px; border-radius:10px; background:var(--mint); display:flex; align-items:center; justify-content:center; color:var(--green-deep); margin-bottom:14px;}
+.dash-stat-card .dsc-label{font-size:12.5px; color:var(--ink-soft); font-weight:700;}
+.dash-stat-card .dsc-val{font-family:'IBM Plex Mono'; font-size:21px; font-weight:800; margin-top:6px;}
+.dash-two-col{display:grid; grid-template-columns:1.5fr 1fr; gap:20px;}
+@media (max-width:960px){ .dash-two-col{grid-template-columns:1fr;} }
+.activity-item{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line-soft); align-items:flex-start;}
+.activity-item:last-child{border-bottom:none;}
+.activity-item.enter{animation:slideIn .5s var(--ease);}
+@keyframes slideIn{from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);}}
+.act-icon{width:34px; height:34px; border-radius:9px; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:15px;}
+.act-text{font-size:13.5px; font-weight:600; line-height:1.5;}
+.act-time{font-size:11.5px; color:var(--ink-soft); margin-top:2px; font-family:'IBM Plex Mono'; font-weight:600;}
+
+/* command palette overlay */
+.cmdk-overlay{
+  position:fixed; inset:0; background:rgba(7,19,15,0.5); backdrop-filter:blur(4px); z-index:500;
+  display:none; align-items:flex-start; justify-content:center; padding-top:14vh;
+}
+.cmdk-overlay.open{display:flex;}
+.cmdk-modal{background:#fff; width:min(560px, 92vw); border-radius:18px; box-shadow:var(--shadow-lg); overflow:hidden; border:1px solid var(--line);}
+.cmdk-input{width:100%; padding:20px 22px; font-size:16px; border-bottom:1px solid var(--line-soft); font-family:'Cairo'; font-weight:600;}
+.cmdk-input:focus{outline:none;}
+.cmdk-list{max-height:340px; overflow-y:auto; padding:8px;}
+.cmdk-item{display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; font-size:14.5px; font-weight:600; cursor:pointer;}
+.cmdk-item:hover, .cmdk-item.sel{background:var(--mint);}
+.cmdk-item svg{width:17px; height:17px; color:var(--ink-soft); flex-shrink:0;}
+
+/* empty state */
+.empty-state{text-align:center; padding:48px 24px;}
+.empty-state h4{font-size:20px; margin-bottom:8px;}
+.empty-state p{font-size:14px; color:var(--ink-soft); font-weight:600;}
+
+/* order tracking */
+.timeline{max-width:420px; margin:0 auto;}
+.tl-step{display:flex; align-items:flex-start; gap:16px; position:relative; padding-bottom:32px;}
+.tl-step:last-child{padding-bottom:0;}
+.tl-step::before{content:''; position:absolute; top:26px; bottom:0; right:12px; width:2px; background:var(--line);}
+.tl-step:last-child::before{display:none;}
+.tl-step.done::before{background:var(--green);}
+.tl-dot{width:26px; height:26px; border-radius:50%; background:var(--paper-dim); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; z-index:1; position:relative;}
+.tl-step.done .tl-dot{background:var(--green); border-color:var(--green); color:#fff;}
+.tl-step.active .tl-dot{background:var(--ink); border-color:var(--ink); animation:pulse 1.6s infinite;}
+.tl-step.active .tl-dot::after{content:''; width:8px; height:8px; border-radius:50%; background:var(--lime);}
+.tl-label{font-weight:700; font-size:15.5px; padding-top:2px;}
+.tl-step:not(.done):not(.active) .tl-label{color:var(--ink-soft); opacity:0.5;}
+
+/* pricing */
+.pricing-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:800px; margin:0 auto;}
+@media (max-width:700px){ .pricing-grid{grid-template-columns:1fr;} }
+.price-card{padding:36px 32px; position:relative;}
+.price-card.featured{border:2px solid var(--ink); box-shadow:var(--shadow-lg);}
+.price-badge{position:absolute; top:-13px; right:32px; background:var(--lime); color:var(--ink); font-size:12px; font-weight:800; padding:5px 14px; border-radius:999px;}
+.price-name{font-size:19px; font-weight:800; margin-bottom:4px;}
+.price-amount{font-family:'IBM Plex Mono'; font-size:38px; font-weight:800; margin:16px 0 24px;}
+.price-amount span{font-size:15px; font-family:'Cairo'; font-weight:600; color:var(--ink-soft);}
+.price-feat{display:flex; align-items:center; gap:10px; padding:9px 0; font-size:14.5px; font-weight:600;}
+.price-feat svg{width:16px; height:16px; color:var(--green); flex-shrink:0;}
+
+/* Money flow viz */
+.money-flow{display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; max-width:720px; margin:0 auto;}
+.mf-box{background:#fff; border:1px solid var(--line-soft); border-radius:16px; padding:20px 26px; text-align:center; box-shadow:var(--shadow-sm); min-width:150px;}
+.mf-box .mf-label{font-size:12.5px; color:var(--ink-soft); font-weight:700;}
+.mf-box .mf-val{font-family:'IBM Plex Mono'; font-size:22px; font-weight:800; margin-top:6px;}
+.mf-box.highlight{border-color:var(--green); background:var(--mint);}
+.mf-box.highlight .mf-val{color:var(--green-deep);}
+.mf-arrow{padding:0 16px; color:var(--ink-soft);}
+.mf-arrow svg{width:24px; height:24px;}
+@media (max-width:640px){ .money-flow{flex-direction:column;} .mf-arrow svg{transform:rotate(90deg);} .mf-arrow{padding:10px 0;} }
+
+/* Vision section */
+.vision-section{background:var(--ink); color:var(--paper); text-align:center; padding:180px 0; position:relative; overflow:hidden;}
+.vision-section::before{content:''; position:absolute; top:-20%; left:50%; transform:translateX(-50%); width:800px; height:800px; border-radius:50%; background:radial-gradient(circle, rgba(22,163,106,0.15) 0%, transparent 70%);}
+.vision-num{font-family:'IBM Plex Mono'; font-size:clamp(60px,10vw,140px); font-weight:800; line-height:1; position:relative; z-index:1;}
+.vision-sub{font-size:clamp(20px,2.5vw,28px); font-weight:700; color:var(--paper); margin-top:4px; position:relative; z-index:1;}
+.vision-line{font-size:17px; color:rgba(247,245,239,0.55); margin-top:28px; font-weight:600; position:relative; z-index:1;}
+.vision-statement{font-size:clamp(28px,4vw,44px); font-weight:800; margin-top:60px; line-height:1.3; position:relative; z-index:1;}
+.vision-statement .fade{color:rgba(247,245,239,0.4);}
+.vision-logo{margin-top:80px; position:relative; z-index:1;}
+.vision-logo .vl-name{font-size:32px; font-weight:800; font-family:'IBM Plex Sans Arabic';}
+.vision-logo .vl-tag{font-size:15px; color:var(--lime); font-weight:700; margin-top:8px;}
+
+/* footer */
+.footer{background:#0D2318; color:rgba(247,245,239,0.6); padding:64px 0 32px;}
+.footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(247,245,239,0.1);}
+.footer-brand{max-width:280px;}
+.footer-brand .fb-logo{font-weight:800; font-size:20px; color:var(--paper); font-family:'IBM Plex Sans Arabic'; margin-bottom:12px;}
+.footer-brand p{font-size:13.5px; line-height:1.7; font-weight:600;}
+.footer-cols{display:flex; gap:56px; flex-wrap:wrap;}
+.footer-col h5{font-size:12.5px; color:rgba(247,245,239,0.4); font-weight:700; margin-bottom:14px; letter-spacing:0.04em;}
+.footer-col a{display:block; font-size:13.5px; font-weight:600; padding:6px 0; color:rgba(247,245,239,0.7);}
+.footer-col a:hover{color:var(--lime);}
+.footer-bottom{padding-top:24px; display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; flex-wrap:wrap; gap:12px;}
+
+/* Demo login modal */
+.demo-login-overlay{position:fixed; inset:0; background:rgba(7,19,15,0.6); backdrop-filter:blur(6px); z-index:600; display:none; align-items:center; justify-content:center; padding:20px;}
+.demo-login-overlay.open{display:flex;}
+.demo-login-modal{background:#fff; border-radius:24px; padding:40px; max-width:440px; width:100%; box-shadow:var(--shadow-lg); text-align:center; position:relative;}
+.dl-close{position:absolute; top:18px; left:18px; width:32px; height:32px; border-radius:50%; background:var(--paper-dim); display:flex; align-items:center; justify-content:center;}
+.dl-options{display:flex; flex-direction:column; gap:12px; margin-top:28px;}
+.dl-option{
+  display:flex; align-items:center; gap:16px; padding:18px 20px; border:1.5px solid var(--line); border-radius:16px; text-align:right; transition:all .2s;
+}
+.dl-option:hover{border-color:var(--green); background:var(--mint);}
+.dl-option .dlo-icon{width:44px; height:44px; border-radius:12px; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+.dl-option .dlo-title{font-weight:700; font-size:15.5px;}
+.dl-option .dlo-sub{font-size:12.5px; color:var(--ink-soft); font-weight:600; margin-top:2px;}
+
+/* Mobile bottom nav (only visible inside /demo on small screens) */
+.mobile-bottom-nav{
+  display:none; position:fixed; bottom:0; inset-inline:0; z-index:150; background:#fff; border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom)); justify-content:space-around; box-shadow:0 -4px 20px rgba(7,19,15,0.06);
+}
+.mbn-item{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; font-weight:700; color:var(--ink-soft); padding:4px 8px; border-radius:10px;}
+.mbn-item.active{color:var(--green-deep);}
+.mbn-item svg{width:21px; height:21px;}
+.mbn-fab{
+  position:relative; top:-16px; width:52px; height:52px; border-radius:50%; background:var(--green); color:#fff;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px -4px rgba(22,163,106,0.5);
+}
+
+/* reveal on scroll */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* section divider label (used sparingly, only for genuine sequences) */
+.seq-label{font-family:'IBM Plex Mono'; font-size:13px; font-weight:700; color:var(--green-deep); margin-bottom:14px; display:block;}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2.5px solid var(--green); outline-offset:2px; border-radius:6px;}
+
+.hidden-mobile{}
+@media (max-width:820px){ .hidden-mobile{display:none !important;} }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="#C6F24E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      محلي
+    </a>
+    <div class="nav-links">
+      <a href="#live-sim">المنتج</a>
+      <a href="#inventory">للتاجر</a>
+      <a href="#distributor">للموزع</a>
+      <a href="#paper-to-data">كيف يعمل</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#vision">عن محلي</a>
+    </div>
+    <div class="nav-cta-group">
+      <button class="btn btn-green btn-sm" onclick="openDemoLogin()">جرّب الديمو</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ MARKETING SITE ============ -->
+<div id="marketing-site">
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>نظام تشغيل للتجارة المحلية</div>
+      <h1>محلك.<br><span class="accent">بس أذكى.</span></h1>
+      <p class="lead">محلي بيحوّل المحل الصغير لنظام ذكي يعرف بيعتك، مخزونك، شكّك، وإنت محتاج تطلب إيه قبل ما البضاعة تخلص.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="openDemoLogin()">جرّب محلي</button>
+        <a href="#live-sim" class="btn btn-ghost">شوف النظام بيشتغل إزاي</a>
+      </div>
+      <div class="hero-eyebrow-trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        بدون مخازن. بدون أسطول. بدون تعقيد.
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-center">
+        <div class="hv-top">
+          <span class="hv-store">سوبر ماركت البركة</span>
+          <span class="hv-live"><span class="pulse"></span>مباشر</span>
+        </div>
+        <div class="hv-big-num mono" id="hero-sales">8,420</div>
+        <div class="hv-big-label">مبيعات اليوم — جنيه</div>
+        <div class="hv-delta">↑ 12.4% عن أمس</div>
+        <div class="hv-mini-chart" id="hero-bars"></div>
+        <div class="hv-ticker" id="hero-ticker"></div>
+      </div>
+      <div class="float-card fc1">
+        <div class="fc-label">المخزون</div>
+        <div class="fc-value">342 <span style="font-size:12px;font-weight:600;">منتج</span></div>
+      </div>
+      <div class="float-card fc2">
+        <div class="fc-label">الشكك</div>
+        <div class="fc-value">3,250 <span style="font-size:12px;font-weight:600;">ج.م</span></div>
+        <div class="fc-sub" style="color:var(--amber);">7 عملاء</div>
+      </div>
+      <div class="float-card fc3">
+        <div class="fc-label">طلبات مقترحة</div>
+        <div class="fc-value">7 <span style="font-size:12px;font-weight:600;">منتجات</span></div>
+      </div>
+      <div class="float-card fc4">
+        <div class="fc-label">أقرب موزع</div>
+        <div class="fc-value">1.4 <span style="font-size:12px;font-weight:600;">كم</span></div>
+        <div class="fc-sub" style="color:var(--green-deep);">موزع النور</div>
+      </div>
+      <div class="float-card fc5">
+        <div class="fc-label">صافي الربح</div>
+        <div class="fc-value">1,760</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PAPER TO DATA ============ -->
+<section class="section reveal" id="paper-to-data">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>من الدفتر… <span style="color:var(--green)">للبيانات.</span></h2>
+      <p>محلي مش بيغيّر طريقة شغلك. هو بس بيخلّيها أذكى.</p>
+    </div>
+    <div class="transform-wrap">
+      <div class="paper-side">
+        <div class="p-item">البيع في كشكول</div>
+        <div class="p-item">الشكك في ورقة</div>
+        <div class="p-item">المخزون في الدماغ</div>
+        <div class="p-item">الطلب بالتليفون</div>
+      </div>
+      <div class="transform-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="data-side">
+        <div class="dcard">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="dc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+            <span class="dc-label">البيع مسجل تلقائي</span>
+          </div>
+          <span class="dc-val mono">8,420 ج.م</span>
+        </div>
+        <div class="dcard">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="dc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span>
+            <span class="dc-label">الشكك محسوبة لحظيًا</span>
+          </div>
+          <span class="dc-val mono">3,250 ج.م</span>
+        </div>
+        <div class="dcard">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="dc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 010-4h12v4M4 6v14a2 2 0 002 2h14v-4M18 12a2 2 0 100 4 2 2 0 000-4z"/></svg></span>
+            <span class="dc-label">المخزون مراقَب لحظيًا</span>
+          </div>
+          <span class="dc-val mono">342 منتج</span>
+        </div>
+        <div class="dcard">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="dc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <span class="dc-label">الطلب بضغطة واحدة</span>
+          </div>
+          <span class="dc-val mono">7 مقترحة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE STORE SIMULATION ============ -->
+<section class="section reveal" id="live-sim" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>جرّبه بنفسك — بيانات حقيقية على الشاشة</div>
+      <h2>محلك بيشتغل قدامك دلوقتي.</h2>
+      <p>ده مش فيديو تعريفي. دوس على المنتجات وسجّل بيعة حقيقية، وشوف المخزون والربح بيتحدثوا لحظيًا.</p>
+    </div>
+    <div class="pos-shell">
+      <div class="pos-inner">
+        <div class="pos-header">
+          <div>
+            <div class="pos-store-name">سوبر ماركت البركة</div>
+            <div class="pos-store-loc">الحصري — 6 أكتوبر</div>
+          </div>
+          <div class="pos-stats">
+            <div class="pos-stat"><div class="ps-val mono" id="sim-revenue">8,420</div><div class="ps-label">مبيعات اليوم</div></div>
+            <div class="pos-stat"><div class="ps-val mono" id="sim-profit">1,760</div><div class="ps-label">صافي الربح</div></div>
+            <div class="pos-stat"><div class="ps-val mono" id="sim-txns">3</div><div class="ps-label">عدد البيعات</div></div>
+          </div>
+        </div>
+        <div class="pos-grid" id="pos-product-grid"></div>
+        <div class="pos-cart">
+          <div class="pos-cart-head">
+            <span>سلة البيع الحالية</span>
+            <span class="mono" style="font-size:12px;color:rgba(247,245,239,0.4);" id="cart-count">0 عناصر</span>
+          </div>
+          <div id="cart-items"><div class="pos-cart-empty">دوس على منتج عشان تضيفه للبيعة</div></div>
+        </div>
+        <div class="pos-footer">
+          <div class="pos-total"><span>الإجمالي</span><span class="mono" id="cart-total">0 ج.م</span></div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-ghost btn-sm" style="color:var(--paper); border-color:rgba(247,245,239,0.2);" onclick="clearCart()">تفريغ السلة</button>
+            <button class="btn btn-green" onclick="completeSale()">إتمام البيع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SMART INVENTORY ============ -->
+<section class="section reveal" id="inventory">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>للتاجر</div>
+      <h2>المخزون اللي بيفكر معاك.</h2>
+      <p>كل منتج بيتراقب تلقائيًا. محلي بيحسب معدل البيع اليومي ويقولك هيخلص إمتى قبل ما تكتشف بنفسك.</p>
+    </div>
+    <div class="inv-table-wrap">
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>الكمية</th>
+            <th>متوسط البيع اليومي</th>
+            <th>يكفي لمدة</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody id="inv-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAHALLI AI ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>محلي AI</div>
+      <h2>محلي شايف اللي جاي.</h2>
+      <p>مش مجرد مخزون. محلي بيتعلم من حركة البيع ويقولك هتحتاج إيه قبل ما تحتاجه.</p>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2z"/></svg>
+        اقتراح ذكي
+      </div>
+      <div class="ai-grid">
+        <div>
+          <div class="ai-product-name">Coca-Cola 1L</div>
+          <div class="ai-metric-row"><span class="am-label">المخزون الحالي</span><span class="am-val mono">5</span></div>
+          <div class="ai-metric-row"><span class="am-label">متوسط البيع</span><span class="am-val mono">3.1 / يوم</span></div>
+          <div class="ai-metric-row"><span class="am-label">متوقع النفاد</span><span class="am-val mono highlight">بعد يومين</span></div>
+          <div class="ai-metric-row" style="border:none;"><span class="am-label">مبيعات مفقودة محتملة</span><span class="am-val mono" style="color:var(--red);">1,850 ج.م</span></div>
+        </div>
+        <div>
+          <div class="ai-suggest-box">
+            <div class="as-label">الإجراء المقترح</div>
+            <div class="as-action">اطلب 3 كراتين</div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-green btn-sm" onclick="approveAiOrder()" id="ai-approve-btn">وافق على الطلب</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--paper); border-color:rgba(247,245,239,0.25);" onclick="adjustAiQty()">عدّل الكمية</button>
+              <button class="btn btn-ghost btn-sm" style="color:rgba(247,245,239,0.5); border-color:rgba(247,245,239,0.15);" onclick="dismissAi()">تجاهل</button>
+            </div>
+            <div class="as-detail">
+              <div><div class="asd-val mono">77</div><div class="asd-label">المخزون بعد التوصيل</div></div>
+              <div><div class="asd-val mono" style="color:var(--lime);">1,850 ج.م</div><div class="asd-label">مبيعات هتتحفظ</div></div>
+            </div>
+            <div class="ai-flow" id="ai-flow-anim">
+              <div class="ai-flow-node">التاجر</div>
+              <div class="ai-flow-line"><div class="dot-travel"></div></div>
+              <div class="ai-flow-node">محلي</div>
+              <div class="ai-flow-line"><div class="dot-travel" style="animation-delay:.5s;"></div></div>
+              <div class="ai-flow-node" style="background:var(--green); color:#fff;">الموزع</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MICRO MARKETPLACE ============ -->
+<section class="section reveal" style="background:var(--paper-dim);" id="marketplace">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>الشبكة</div>
+      <h2>الجملة حواليك.</h2>
+      <p>موزعين حقيقيين على بعد دقايق، مش مخازن محلي. قارن السعر والتسليم واختار الأنسب لمحلك.</p>
+    </div>
+    <div class="dist-grid">
+      <div class="dist-card">
+        <div class="dist-card-top">
+          <div><div class="dist-name">موزع النور</div><div class="dist-dist mono">1.2 km</div></div>
+          <div class="dist-avatar">📦</div>
+        </div>
+        <div class="dist-stats">
+          <div class="dist-stat-row"><span>نسبة التوفير</span><span style="color:var(--green-deep);">95%</span></div>
+          <div class="dist-stat-row"><span>التوصيل</span><span>النهاردة</span></div>
+          <div class="dist-stat-row"><span>الحد الأدنى</span><span>750 ج.م</span></div>
+        </div>
+      </div>
+      <div class="dist-card">
+        <div class="dist-card-top">
+          <div><div class="dist-name">المتحدة للتوزيع</div><div class="dist-dist mono">2.4 km</div></div>
+          <div class="dist-avatar">📦</div>
+        </div>
+        <div class="dist-stats">
+          <div class="dist-stat-row"><span>نسبة التوفير</span><span style="color:var(--green-deep);">98%</span></div>
+          <div class="dist-stat-row"><span>التوصيل</span><span>بكرة</span></div>
+          <div class="dist-stat-row"><span>الحد الأدنى</span><span>500 ج.م</span></div>
+        </div>
+      </div>
+      <div class="dist-card">
+        <div class="dist-card-top">
+          <div><div class="dist-name">أكتوبر تريد</div><div class="dist-dist mono">3.7 km</div></div>
+          <div class="dist-avatar">📦</div>
+        </div>
+        <div class="dist-stats">
+          <div class="dist-stat-row"><span>نسبة التوفير</span><span style="color:var(--green-deep);">92%</span></div>
+          <div class="dist-stat-row"><span>التوصيل</span><span>النهاردة</span></div>
+          <div class="dist-stat-row"><span>الحد الأدنى</span><span>—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="basket-compare">
+      <div style="font-weight:800; font-size:16px; margin-bottom:16px;">سلتك الحالية</div>
+      <div class="basket-items">
+        <div class="basket-item-chip">🥤 Coca-Cola <span class="bic-qty mono">× 3</span></div>
+        <div class="basket-item-chip">🥤 Pepsi <span class="bic-qty mono">× 2</span></div>
+        <div class="basket-item-chip">🥛 لبن جهينة <span class="bic-qty mono">× 1</span></div>
+      </div>
+      <div class="basket-offers">
+        <div class="offer-card"><div class="oc-name">موزع النور</div><div class="oc-price mono">2,845</div></div>
+        <div class="offer-card best"><div class="oc-name">المتحدة للتوزيع</div><div class="oc-price mono">2,770</div><span class="oc-badge">أوفر عرض</span></div>
+        <div class="offer-card"><div class="oc-name">أكتوبر تريد</div><div class="oc-price mono">2,910</div></div>
+      </div>
+      <div class="savings-highlight">وفرت 140 جنيه ⚡</div>
+      <div style="text-align:center; margin-top:20px;"><button class="btn btn-green" onclick="showToast('تم اختيار عرض المتحدة للتوزيع ✓')">اختار أفضل عرض</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE MAP ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>الشبكة على الخريطة.</h2>
+      <p>محلي مالوش مخازن ولا عربيات. بس بيوصّل التاجر بأقرب موزع في ثواني.</p>
+    </div>
+    <div class="map-shell">
+      <div class="map-inner">
+        <svg viewBox="0 0 800 420" id="map-svg">
+          <!-- area labels -->
+          <text x="90" y="40" class="map-area-label">الحصري</text>
+          <text x="340" y="50" class="map-area-label">أكتوبر</text>
+          <text x="560" y="70" class="map-area-label">الشيخ زايد</text>
+          <text x="280" y="220" class="map-area-label">المحور المركزي</text>
+          <text x="530" y="330" class="map-area-label">التوسعات الشمالية</text>
+
+          <!-- faint road grid -->
+          <g stroke="rgba(247,245,239,0.06)" stroke-width="1.5">
+            <line x1="0" y1="140" x2="800" y2="140"/>
+            <line x1="0" y1="260" x2="800" y2="260"/>
+            <line x1="200" y1="0" x2="200" y2="420"/>
+            <line x1="450" y1="0" x2="450" y2="420"/>
+            <line x1="620" y1="0" x2="620" y2="420"/>
+          </g>
+
+          <!-- connections -->
+          <g stroke="rgba(31,193,130,0.35)" stroke-width="1.5" stroke-dasharray="4 4">
+            <line x1="130" y1="90" x2="200" y2="160"/>
+            <line x1="200" y1="160" x2="330" y2="120"/>
+            <line x1="330" y1="120" x2="450" y2="200"/>
+            <line x1="450" y1="200" x2="380" y2="290"/>
+            <line x1="580" y1="130" x2="480" y2="200"/>
+            <line x1="480" y1="340" x2="380" y2="290"/>
+            <line x1="620" y1="300" x2="480" y2="340"/>
+          </g>
+
+          <!-- distributors (squares) -->
+          <g id="map-distributors">
+            <g transform="translate(200,160)"><circle r="16" fill="rgba(22,163,106,0.2)"/><circle r="7" fill="#16A36A"/><text y="30" text-anchor="middle" class="map-area-label" fill="#DDF5E9">النور 📦</text></g>
+            <g transform="translate(480,200)"><circle r="16" fill="rgba(22,163,106,0.2)"/><circle r="7" fill="#16A36A"/><text y="30" text-anchor="middle" class="map-area-label" fill="#DDF5E9">المتحدة 📦</text></g>
+            <g transform="translate(480,340)"><circle r="16" fill="rgba(22,163,106,0.2)"/><circle r="7" fill="#16A36A"/><text y="30" text-anchor="middle" class="map-area-label" fill="#DDF5E9">أكتوبر تريد 📦</text></g>
+          </g>
+
+          <!-- retailers (dots) -->
+          <g id="map-retailers" fill="#F5A524">
+            <circle cx="130" cy="90" r="5"/>
+            <circle cx="330" cy="120" r="5"/>
+            <circle cx="380" cy="290" r="5"/>
+            <circle cx="580" cy="130" r="5"/>
+            <circle cx="620" cy="300" r="5"/>
+          </g>
+
+          <!-- animated order dot -->
+          <circle r="6" fill="#C6F24E" id="map-moving-dot">
+            <animateMotion dur="3.5s" repeatCount="indefinite" path="M330,120 L200,160"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+    <div class="map-legend">
+      <div class="map-legend-item"><span style="width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block;"></span> تاجر (🏪)</div>
+      <div class="map-legend-item"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;"></span> موزع (📦)</div>
+      <div class="map-legend-item"><span style="width:10px;height:10px;border-radius:50%;background:var(--lime);display:inline-block;"></span> طلب متحرك</div>
+    </div>
+    <div style="text-align:center; margin-top:32px; display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap; font-weight:700;">
+      <span>سوبر ماركت البركة</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="2" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="mono" style="color:var(--ink-soft);">2.1 km</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="2" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span>موزع النور</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="2" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span style="color:var(--green-deep);">التوصيل: 42 دقيقة</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDIT / SHOKAK ============ -->
+<section class="section reveal" style="background:var(--paper-dim);" id="shokak">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>الشكك</div>
+      <h2>الشكك… بس من غير وجع دماغ.</h2>
+      <p>كل عميل عليه فلوس، محلي فاكره. مواعيد الاستحقاق، وتذكير جاهز يتبعت بضغطة.</p>
+    </div>
+    <div class="credit-grid">
+      <div class="card" style="padding:8px;">
+        <div class="customer-row">
+          <div class="customer-left"><div class="cust-avatar">أ</div><div><div class="cust-name">أحمد محمد</div><div class="cust-due">آخر دفعة: 100 ج.م — مستحق 12 أغسطس</div></div></div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="cust-amount mono">320 ج.م</div>
+            <div class="customer-actions">
+              <button class="icon-btn" title="تسجيل دفعة" onclick="showToast('تم تسجيل الدفعة ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
+              <button class="icon-btn" title="واتساب تذكير" onclick="showToast('تم تجهيز رسالة التذكير ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="customer-row">
+          <div class="customer-left"><div class="cust-avatar">ح</div><div><div class="cust-name">عم حسن</div><div class="cust-due">عميل دائم</div></div></div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="cust-amount mono">175 ج.م</div>
+            <div class="customer-actions">
+              <button class="icon-btn" onclick="showToast('تم تسجيل الدفعة ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
+              <button class="icon-btn" onclick="showToast('تم تجهيز رسالة التذكير ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="customer-row">
+          <div class="customer-left"><div class="cust-avatar">م</div><div><div class="cust-name">محمد علي</div><div class="cust-due">مستحق النهاردة</div></div></div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="cust-amount mono">640 ج.م</div>
+            <div class="customer-actions">
+              <button class="icon-btn" onclick="showToast('تم تسجيل الدفعة ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
+              <button class="icon-btn" onclick="showToast('تم تجهيز رسالة التذكير ✓')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card credit-summary-card red"><div class="cs-label">إجمالي الشكك</div><div class="cs-val mono">3,250 ج.م</div></div>
+        <div class="card credit-summary-card green"><div class="cs-label">اتحصّل الشهر ده</div><div class="cs-val mono">8,490 ج.م</div></div>
+        <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="showToast('تم إضافة شك جديد ✓')">+ إضافة شك جديد</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MORNING BRIEFING ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>صباح الخير يا معلم 👋</h2>
+      <p>كل يوم الصبح، محلي بيلخصلك محلك في نظرة واحدة.</p>
+    </div>
+    <div class="brief-card">
+      <div class="brief-header">
+        <h3>ملخص محلك</h3>
+        <p>الاثنين، 24 أغسطس</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-row"><span class="br-label">💰 أمس بعت</span><span class="br-val mono">9,840 ج.م</span></div>
+        <div class="brief-row"><span class="br-label">🏆 أعلى منتج</span><span class="br-val">Coca-Cola 1L</span></div>
+        <div class="brief-row"><span class="br-label">📈 الربح التقديري</span><span class="br-val mono">1,720 ج.م</span></div>
+        <div class="brief-alert">⚠️ 3 منتجات قربت تخلص</div>
+        <div class="brief-row"><span class="br-label">📒 شكك مستحقة النهاردة</span><span class="br-val mono">540 ج.م</span></div>
+        <div class="brief-row"><span class="br-label">📦 طلبات محتاجة مراجعة</span><span class="br-val mono">2</span></div>
+      </div>
+      <div class="brief-footer">
+        <button class="btn btn-green" style="width:100%;" onclick="openDemoLogin()">ابدأ يومك</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISTRIBUTOR EXPERIENCE ============ -->
+<section class="section reveal" style="background:var(--ink); color:var(--paper);" id="distributor">
+  <div class="wrap">
+    <div class="sec-head center dark">
+      <div class="eyebrow" style="background:rgba(198,242,78,0.1); border-color:rgba(198,242,78,0.25); color:var(--lime);"><span class="dot" style="background:var(--lime);"></span>طب والموزع؟</div>
+      <h2>لوحة تحكم كاملة للموزع.</h2>
+      <p>محلي بيجمّع طلبات التجار القريبين ويوصّلهالك جاهزة. أنت بتتصرف بأسطولك زي ما إنت عايز.</p>
+    </div>
+    <div class="dist-dash-grid">
+      <div class="card metric-card" style="background:rgba(247,245,239,0.04); border-color:rgba(247,245,239,0.1); color:var(--paper);"><div class="mc-label" style="color:rgba(247,245,239,0.5);">طلبات اليوم</div><div class="mc-val mono">37</div></div>
+      <div class="card metric-card" style="background:rgba(247,245,239,0.04); border-color:rgba(247,245,239,0.1); color:var(--paper);"><div class="mc-label" style="color:rgba(247,245,239,0.5);">قيمة الطلبات</div><div class="mc-val mono">128,400</div></div>
+      <div class="card metric-card" style="background:rgba(247,245,239,0.04); border-color:rgba(247,245,239,0.1); color:var(--paper);"><div class="mc-label" style="color:rgba(247,245,239,0.5);">محلات قريبة</div><div class="mc-val mono">214</div></div>
+      <div class="card metric-card" style="background:rgba(247,245,239,0.04); border-color:rgba(247,245,239,0.1); color:var(--paper);"><div class="mc-label" style="color:rgba(247,245,239,0.5);">متوسط السلة</div><div class="mc-val mono">3,470</div></div>
+      <div class="card metric-card" style="background:rgba(247,245,239,0.04); border-color:rgba(247,245,239,0.1); color:var(--paper);"><div class="mc-label" style="color:rgba(247,245,239,0.5);">نسبة التوفير</div><div class="mc-val mono" style="color:var(--lime);">96.8%</div></div>
+    </div>
+    <div class="card" style="background:rgba(247,245,239,0.03); border-color:rgba(247,245,239,0.1); overflow:hidden;">
+      <div style="padding:20px 24px; border-bottom:1px solid rgba(247,245,239,0.1); font-weight:800; color:var(--paper);">طلبات واردة</div>
+      <div id="incoming-orders-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SMART ORDER CLUSTERING ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>بدل 10 مكالمات… <span style="color:var(--green);">توصيلة واحدة أذكى.</span></h2>
+      <p>محلي بيجمّع طلبات المحلات القريبة في كلستر واحد، فالموزع بيوفّر وقت وبنزين ومشاوير.</p>
+    </div>
+    <div class="cluster-visual">
+      <svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid meet">
+        <g id="cluster-nodes">
+          <circle cx="180" cy="90" r="7" fill="#0E7A50"/><text x="180" y="76" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0E7A50" font-weight="700">البركة</text>
+          <circle cx="120" cy="180" r="7" fill="#0E7A50"/><text x="120" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0E7A50" font-weight="700">أولاد سالم</text>
+          <circle cx="220" cy="250" r="7" fill="#0E7A50"/><text x="220" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0E7A50" font-weight="700">مكة ماركت</text>
+          <circle cx="330" cy="130" r="7" fill="#0E7A50"/><text x="330" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0E7A50" font-weight="700">النور ماركت</text>
+          <circle cx="280" cy="300" r="7" fill="#0E7A50"/><text x="280" y="322" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0E7A50" font-weight="700">أبو علي</text>
+        </g>
+        <g stroke="#16A36A" stroke-width="1.5" opacity="0.4" stroke-dasharray="3 3">
+          <line x1="180" y1="90" x2="440" y2="190"/><line x1="120" y1="180" x2="440" y2="190"/>
+          <line x1="220" y1="250" x2="440" y2="190"/><line x1="330" y1="130" x2="440" y2="190"/>
+          <line x1="280" y1="300" x2="440" y2="190"/>
+        </g>
+        <circle cx="440" cy="190" r="46" fill="#16A36A"/>
+        <text x="440" y="184" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="800" font-size="13">كلستر</text>
+        <text x="440" y="202" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="700" font-size="12">6 أكتوبر — A</text>
+        <circle cx="580" cy="190" r="10" fill="#07130F"/>
+        <text x="580" y="230" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#07130F" font-weight="700">الموزع</text>
+        <line x1="486" y1="190" x2="570" y2="190" stroke="#07130F" stroke-width="2"/>
+      </svg>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;" class="cluster-stats-grid">
+      <div class="card" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px;"><span style="font-weight:700; color:var(--ink-soft); font-size:14px;">عدد المحلات</span><span class="mono" style="font-weight:800; font-size:18px;">8</span></div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px;"><span style="font-weight:700; color:var(--ink-soft); font-size:14px;">القيمة الإجمالية</span><span class="mono" style="font-weight:800; font-size:18px;">23,480 ج.م</span></div>
+        <div style="display:flex; justify-content:space-between;"><span style="font-weight:700; color:var(--ink-soft); font-size:14px;">المسافة</span><span class="mono" style="font-weight:800; font-size:18px;">4.8 km</span></div>
+      </div>
+      <div class="route-list">
+        <div style="padding:14px 20px; font-weight:800; font-size:14px; color:var(--ink-soft);">مسار التوصيل المقترح</div>
+        <div class="route-step"><div class="route-num">1</div><div class="route-name">البركة</div></div>
+        <div class="route-step"><div class="route-num">2</div><div class="route-name">أولاد سالم</div></div>
+        <div class="route-step"><div class="route-num">3</div><div class="route-name">مكة ماركت</div></div>
+        <div class="route-step"><div class="route-num">4</div><div class="route-name">النور ماركت</div></div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:760px){.cluster-stats-grid{grid-template-columns:1fr !important;}}</style>
+</section>
+
+<!-- ============ NETWORK EFFECT FLYWHEEL ============ -->
+<section class="section reveal" style="background:var(--ink); color:var(--paper);">
+  <div class="wrap">
+    <div class="sec-head center dark">
+      <h2>كل محل جديد… <span style="color:var(--lime);">بيخلي الشبكة أذكى.</span></h2>
+      <p>كل بيعة بتغذي النظام. كل نظام أذكى بيوفّر أكتر للموزع. وكل موزع أقوى بيجيب محلات أكتر.</p>
+    </div>
+    <div class="flywheel" id="flywheel">
+      <div class="fw-center">شبكة<br>محلي</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUSINESS IMPACT ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow"><span class="dot"></span>Demo Data</div>
+      <h2>الأثر على أرض الواقع.</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card"><div class="impact-num mono" data-count="1284">0</div><div class="impact-label">محل نشط</div></div>
+      <div class="impact-card"><div class="impact-num mono" data-count="8.7" data-suffix="M">0</div><div class="impact-label">قيمة طلبات (ج.م)</div></div>
+      <div class="impact-card"><div class="impact-num mono" data-count="21" data-suffix="%">0</div><div class="impact-label">انخفاض نفاد المخزون</div></div>
+      <div class="impact-card"><div class="impact-num mono" data-count="14" data-suffix="%">0</div><div class="impact-label">تحسن دوران المخزون</div></div>
+      <div class="impact-card"><div class="impact-num mono" data-count="32" data-suffix="">0</div><div class="impact-label">موزع محلي</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OWNER ANALYTICS ============ -->
+<section class="section reveal" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><span class="dot"></span>تحليلات التاجر</div>
+      <h2>كل رقم محلك محتاجه، في مكان واحد.</h2>
+    </div>
+    <div class="chart-card card">
+      <div class="chart-head">
+        <h4>المبيعات — آخر 7 أيام</h4>
+        <span class="tag tag-good">↑ 8.2% عن الأسبوع اللي فات</span>
+      </div>
+      <div class="bar-chart" id="analytics-bars"></div>
+      <div class="stat-mini-grid">
+        <div class="stat-mini"><div class="sm-label">إجمالي الإيراد</div><div class="sm-val mono">61,600 ج.م</div></div>
+        <div class="stat-mini"><div class="sm-label">إجمالي الربح</div><div class="sm-val mono">12,940 ج.م</div></div>
+        <div class="stat-mini"><div class="sm-label">عدد البيعات</div><div class="sm-val mono">418</div></div>
+        <div class="stat-mini"><div class="sm-label">متوسط السلة</div><div class="sm-val mono">147 ج.م</div></div>
+        <div class="stat-mini"><div class="sm-label">قيمة المخزون</div><div class="sm-val mono">34,200 ج.م</div></div>
+        <div class="stat-mini"><div class="sm-label">مستحقات الموردين</div><div class="sm-val mono">6,800 ج.م</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER TRACKING ============ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>تابع طلبك من التاجر للموزع.</h2>
+      <p>شفافية كاملة، من لحظة الطلب لحد وصوله. مندوب الموزع هو اللي بيوصّل، مش محلي.</p>
+    </div>
+    <div class="card" style="max-width:480px; margin:0 auto; padding:36px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+        <span style="font-weight:800; font-family:'IBM Plex Mono'; font-size:15px;">#MHL-2841</span>
+        <span class="tag tag-good">جاري التوصيل</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">تم إرسال الطلب</div></div>
+        <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">وافق الموزع</div></div>
+        <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">جاري التجهيز</div></div>
+        <div class="tl-step active"><div class="tl-dot"></div><div class="tl-label">خرج للتوصيل</div></div>
+        <div class="tl-step"><div class="tl-dot"></div><div class="tl-label">تم التسليم</div></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:24px; padding-top:20px; border-top:1px solid var(--line-soft);">
+        <div><div style="font-size:12px; color:var(--ink-soft); font-weight:700;">الوصول المتوقع</div><div class="mono" style="font-weight:800; font-size:16px;">11:40 AM</div></div>
+        <div style="text-align:end;"><div style="font-size:12px; color:var(--ink-soft); font-weight:700;">المندوب</div><div style="font-weight:800; font-size:16px;">مندوب الموزع</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY FLOW / BUSINESS MODEL ============ -->
+<section class="section reveal" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow"><span class="dot"></span>كيف محلي بيكسب</div>
+      <h2>نموذج ربح شفاف وبسيط.</h2>
+      <p>مثال: طلب بقيمة 10,000 جنيه من تاجر لموزع.</p>
+    </div>
+    <div class="money-flow">
+      <div class="mf-box"><div class="mf-label">قيمة الطلب</div><div class="mf-val mono">10,000</div></div>
+      <div class="mf-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="mf-box"><div class="mf-label">يستلم الموزع</div><div class="mf-val mono">9,800</div></div>
+      <div class="mf-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="mf-box highlight"><div class="mf-label">عمولة محلي</div><div class="mf-val mono">200</div></div>
+    </div>
+    <div style="text-align:center; margin-top:32px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+      <span class="tag" style="background:#fff; border:1px solid var(--line); color:var(--ink); padding:10px 18px; font-size:14px;">1.5% – 3% عمولة السوق</span>
+      <span class="tag" style="background:#fff; border:1px solid var(--line); color:var(--ink); padding:10px 18px; font-size:14px;">+ اشتراك محلي Pro</span>
+    </div>
+    <div style="text-align:center; margin-top:48px; font-size:clamp(22px,3vw,32px); font-weight:800; line-height:1.5;">
+      بدون مخزون. <span style="color:var(--green);">بدون مخازن.</span> بدون أسطول.
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section reveal" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>أسعار بسيطة، بلا مفاجآت.</h2>
+      <p>ابدأ مجانًا. كبّر مع محلي Pro لما محلك يكبر.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="card price-card">
+        <div class="price-name">محلي</div>
+        <div class="price-amount">مجاني</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>نقطة بيع (POS)</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>إدارة مخزون</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>الشكك</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>الطلب من الموزعين</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>تقارير أساسية</div>
+        <button class="btn btn-ghost" style="width:100%; margin-top:24px;" onclick="openDemoLogin()">ابدأ مجانًا</button>
+      </div>
+      <div class="card price-card featured">
+        <span class="price-badge">للمحلات اللي بتكبر</span>
+        <div class="price-name">محلي Pro</div>
+        <div class="price-amount">149 <span>جنيه / شهر</span></div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>تحليلات متقدمة</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Smart Forecasting</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>تقارير الأرباح</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>تنبيهات متقدمة + بيانات تاريخية</div>
+        <div class="price-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Multi-user + Export</div>
+        <button class="btn btn-primary" style="width:100%; margin-top:24px;" onclick="openDemoLogin()">ابدأ التجربة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION ============ -->
+<section class="vision-section reveal" id="vision">
+  <div class="wrap">
+    <div class="vision-num mono">400,000+</div>
+    <div class="vision-sub">محل صغير.</div>
+    <div class="vision-line">لسه أغلبهم بيتداروا بالورقة والقلم.</div>
+    <div class="vision-statement">إحنا مش بنبني <span class="fade">POS.</span></div>
+    <div class="vision-statement">إحنا بنبني<br><span style="color:var(--lime);">البنية الرقمية</span><br>للتجارة المحلية.</div>
+    <div class="vision-logo">
+      <div class="vl-name">محلي</div>
+      <div class="vl-tag">محلك. بس أذكى.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fb-logo">محلي</div>
+        <p>نظام التشغيل لبيع الجملة والتجزئة للمحلات الصغيرة في مصر. بدون مخازن، بدون أسطول.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>المنتج</h5>
+          <a href="#live-sim">للتاجر</a>
+          <a href="#distributor">للموزع</a>
+          <a href="#pricing">الأسعار</a>
+        </div>
+        <div class="footer-col">
+          <h5>الشركة</h5>
+          <a href="#vision">عن محلي</a>
+          <a href="#paper-to-data">كيف يعمل</a>
+        </div>
+        <div class="footer-col">
+          <h5>تواصل</h5>
+          <a href="#">دعم فني</a>
+          <a href="#">انضم كموزع</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 محلي. جميع الحقوق محفوظة.</span>
+      <span style="opacity:0.5;">هذا نموذج تجريبي (Demo Prototype) لأغراض تعليمية.</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- end marketing-site -->
+
+
+<!-- ============ DEMO LOGIN MODAL ============ -->
+<div class="demo-login-overlay" id="demo-login-overlay">
+  <div class="demo-login-modal">
+    <button class="dl-close" onclick="closeDemoLogin()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="mark" style="width:48px;height:48px;border-radius:14px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="#C6F24E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3 style="font-size:22px; margin-top:18px;">جرّب محلي دلوقتي</h3>
+    <p style="font-size:14px; color:var(--ink-soft); font-weight:600; margin-top:6px;">من إنت؟</p>
+    <div class="dl-options">
+      <div class="dl-option" onclick="enterDemo('merchant')">
+        <span class="dlo-icon">🏪</span>
+        <div><div class="dlo-title">أنا صاحب محل</div><div class="dlo-sub">افتح لوحة تحكم التاجر</div></div>
+      </div>
+      <div class="dl-option" onclick="enterDemo('distributor')">
+        <span class="dlo-icon">📦</span>
+        <div><div class="dlo-title">أنا موزع</div><div class="dlo-sub">افتح لوحة تحكم الموزع</div></div>
+      </div>
+    </div>
+    <p style="font-size:11.5px; color:var(--ink-soft); margin-top:20px; opacity:0.6;">مفيش حاجة حقيقية هتحصل. ده ديمو بالكامل.</p>
+  </div>
+</div>
+
+
+<!-- ============ FULL PRODUCT COMMAND CENTER (/demo) ============ -->
+<div class="demo-app" id="demo-app">
+  <div class="dash-shell">
+    <div class="dash-layout">
+      <aside class="dash-sidebar">
+        <div class="dash-sidebar-logo">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="#C6F24E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          محلي
+        </div>
+        <div class="dash-nav-item active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>الرئيسية</div>
+        <div class="dash-nav-item" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>المبيعات</div>
+        <div class="dash-nav-item" data-view="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 010-4h12v4M4 6v14a2 2 0 002 2h14v-4M18 12a2 2 0 100 4 2 2 0 000-4z"/></svg>المخزون</div>
+        <div class="dash-nav-item" data-view="credit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>الشكك</div>
+        <div class="dash-nav-item" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>الطلبات</div>
+        <div class="dash-nav-item" data-view="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>الموزعين</div>
+        <div class="dash-nav-item" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>التحليلات</div>
+        <div class="dash-nav-item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>التقارير</div>
+        <div class="dash-nav-item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09A1.65 1.65 0 0015 4.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>الإعدادات</div>
+        <div class="dash-sidebar-bottom">
+          <div class="dash-nav-item" onclick="exitDemo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>خروج من الديمو</div>
+        </div>
+      </aside>
+
+      <main class="dash-main">
+        <div class="dash-topbar">
+          <div class="dash-greeting">
+            <h2 id="dash-greeting-name">صباح الخير، يا محمد</h2>
+            <p><span class="status-dot"></span> سوبر ماركت البركة — المحل شغال</p>
+          </div>
+          <button class="cmdk-btn" onclick="openCmdk()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            ابحث عن منتج، عميل، طلب…
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
+
+        <!-- HOME VIEW -->
+        <div class="dash-view" id="view-home">
+          <div class="dash-cards-grid">
+            <div class="card dash-stat-card"><span class="dsc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><div class="dsc-label">مبيعات اليوم</div><div class="dsc-val mono">8,420 ج.م</div></div>
+            <div class="card dash-stat-card"><span class="dsc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div class="dsc-label">صافي الربح</div><div class="dsc-val mono">1,760 ج.م</div></div>
+            <div class="card dash-stat-card"><span class="dsc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></span><div class="dsc-label">طلبات اليوم</div><div class="dsc-val mono">3</div></div>
+            <div class="card dash-stat-card"><span class="dsc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div class="dsc-label">منتجات قربت تخلص</div><div class="dsc-val mono" style="color:var(--amber);">7</div></div>
+            <div class="card dash-stat-card"><span class="dsc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span><div class="dsc-label">الشكك</div><div class="dsc-val mono" style="color:var(--red);">3,250 ج.م</div></div>
+          </div>
+          <div class="dash-two-col">
+            <div class="card" style="padding:28px;">
+              <div class="chart-head"><h4>المبيعات — آخر 7 أيام</h4></div>
+              <div class="bar-chart" id="dash-bars"></div>
+            </div>
+            <div class="card" style="padding:24px;">
+              <div style="font-weight:800; margin-bottom:8px; font-size:15px;">آخر الأنشطة</div>
+              <div id="activity-feed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALES VIEW (reuses same POS logic, mirrors state) -->
+        <div class="dash-view" id="view-sales" style="display:none;">
+          <div class="card" style="padding:0; overflow:hidden;">
+            <div style="background:var(--ink); padding:28px 28px 0; border-radius:22px 22px 0 0;">
+              <div class="pos-inner" style="padding:0 0 28px; background:transparent;">
+                <div class="pos-header">
+                  <div><div class="pos-store-name">سوبر ماركت البركة</div><div class="pos-store-loc">الحصري — 6 أكتوبر</div></div>
+                  <div class="pos-stats">
+                    <div class="pos-stat"><div class="ps-val mono" id="sim-revenue-2">8,420</div><div class="ps-label">مبيعات اليوم</div></div>
+                    <div class="pos-stat"><div class="ps-val mono" id="sim-txns-2">3</div><div class="ps-label">عدد البيعات</div></div>
+                  </div>
+                </div>
+                <div class="pos-grid" id="pos-product-grid-2"></div>
+                <div class="pos-cart">
+                  <div class="pos-cart-head"><span>سلة البيع الحالية</span><span class="mono" style="font-size:12px;color:rgba(247,245,239,0.4);" id="cart-count-2">0 عناصر</span></div>
+                  <div id="cart-items-2"><div class="pos-cart-empty">دوس على منتج عشان تضيفه للبيعة</div></div>
+                </div>
+                <div class="pos-footer">
+                  <div class="pos-total"><span>الإجمالي</span><span class="mono" id="cart-total-2">0 ج.م</span></div>
+                  <button class="btn btn-green" onclick="completeSale(true)">إتمام البيع</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INVENTORY VIEW -->
+        <div class="dash-view" id="view-inv" style="display:none;">
+          <div class="inv-table-wrap">
+            <table class="inv-table">
+              <thead><tr><th>المنتج</th><th>الكمية</th><th>متوسط البيع اليومي</th><th>يكفي لمدة</th><th>الحالة</th></tr></thead>
+              <tbody id="inv-table-body-2"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CREDIT VIEW -->
+        <div class="dash-view" id="view-credit" style="display:none;">
+          <div class="credit-grid">
+            <div class="card" style="padding:8px;" id="credit-list-2"></div>
+            <div>
+              <div class="card credit-summary-card red"><div class="cs-label">إجمالي الشكك</div><div class="cs-val mono">3,250 ج.م</div></div>
+              <div class="card credit-summary-card green"><div class="cs-label">اتحصّل الشهر ده</div><div class="cs-val mono">8,490 ج.م</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDERS VIEW -->
+        <div class="dash-view" id="view-orders" style="display:none;">
+          <div class="card" style="max-width:480px; padding:36px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+              <span style="font-weight:800; font-family:'IBM Plex Mono'; font-size:15px;">#MHL-2841</span>
+              <span class="tag tag-good">جاري التوصيل</span>
+            </div>
+            <div class="timeline">
+              <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">تم إرسال الطلب</div></div>
+              <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">وافق الموزع</div></div>
+              <div class="tl-step done"><div class="tl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div><div class="tl-label">جاري التجهيز</div></div>
+              <div class="tl-step active"><div class="tl-dot"></div><div class="tl-label">خرج للتوصيل</div></div>
+              <div class="tl-step"><div class="tl-dot"></div><div class="tl-label">تم التسليم</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DISTRIBUTORS VIEW -->
+        <div class="dash-view" id="view-dist" style="display:none;">
+          <div class="dist-grid">
+            <div class="dist-card"><div class="dist-card-top"><div><div class="dist-name">موزع النور</div><div class="dist-dist mono">1.2 km</div></div><div class="dist-avatar">📦</div></div><div class="dist-stats"><div class="dist-stat-row"><span>التوفير</span><span style="color:var(--green-deep);">95%</span></div><div class="dist-stat-row"><span>التوصيل</span><span>النهاردة</span></div></div></div>
+            <div class="dist-card"><div class="dist-card-top"><div><div class="dist-name">المتحدة للتوزيع</div><div class="dist-dist mono">2.4 km</div></div><div class="dist-avatar">📦</div></div><div class="dist-stats"><div class="dist-stat-row"><span>التوفير</span><span style="color:var(--green-deep);">98%</span></div><div class="dist-stat-row"><span>التوصيل</span><span>بكرة</span></div></div></div>
+            <div class="dist-card"><div class="dist-card-top"><div><div class="dist-name">أكتوبر تريد</div><div class="dist-dist mono">3.7 km</div></div><div class="dist-avatar">📦</div></div><div class="dist-stats"><div class="dist-stat-row"><span>التوفير</span><span style="color:var(--green-deep);">92%</span></div><div class="dist-stat-row"><span>التوصيل</span><span>النهاردة</span></div></div></div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS VIEW -->
+        <div class="dash-view" id="view-analytics" style="display:none;">
+          <div class="chart-card card">
+            <div class="chart-head"><h4>المبيعات — آخر 7 أيام</h4></div>
+            <div class="bar-chart" id="dash-bars-2"></div>
+            <div class="stat-mini-grid">
+              <div class="stat-mini"><div class="sm-label">إجمالي الإيراد</div><div class="sm-val mono">61,600 ج.م</div></div>
+              <div class="stat-mini"><div class="sm-label">إجمالي الربح</div><div class="sm-val mono">12,940 ج.م</div></div>
+              <div class="stat-mini"><div class="sm-label">عدد البيعات</div><div class="sm-val mono">418</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS (empty state) -->
+        <div class="dash-view" id="view-reports" style="display:none;">
+          <div class="card empty-state">
+            <div style="font-size:40px; margin-bottom:12px;">📄</div>
+            <h4>مفيش تقارير مجهزة لسه.</h4>
+            <p>التقارير المفصلة متاحة مع محلي Pro.</p>
+            <button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="showToast('هتتفعل مع محلي Pro')">ترقية لمحلي Pro</button>
+          </div>
+        </div>
+
+        <!-- SETTINGS (empty-ish state) -->
+        <div class="dash-view" id="view-settings" style="display:none;">
+          <div class="card empty-state">
+            <div style="font-size:40px; margin-bottom:12px;">⚙️</div>
+            <h4>إعدادات المحل</h4>
+            <p>ده جزء تجريبي — الإعدادات هتتاح قريبًا في النسخة الكاملة.</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <div class="mbn-item active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>الرئيسية</div>
+    <div class="mbn-item" data-view="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 010-4h12v4M4 6v14a2 2 0 002 2h14v-4M18 12a2 2 0 100 4 2 2 0 000-4z"/></svg>مخزون</div>
+    <div class="mbn-item mbn-fab" data-view="sales" style="color:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div class="mbn-item" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>طلبات</div>
+    <div class="mbn-item" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>المزيد</div>
+  </nav>
+</div>
+
+
+<!-- ============ COMMAND PALETTE ============ -->
+<div class="cmdk-overlay" id="cmdk-overlay" onclick="if(event.target===this)closeCmdk()">
+  <div class="cmdk-modal">
+    <input class="cmdk-input" id="cmdk-input" placeholder="ابحث عن منتج، عميل، طلب…" autocomplete="off">
+    <div class="cmdk-list" id="cmdk-list"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ZONE ============ -->
+<div class="toast-zone" id="toast-zone"></div>
+
+<script>
+/* ============================================================
+   DATA MODEL
+   ============================================================ */
+const PRODUCTS = [
+  {id:'coke', name:'Coca-Cola 1L', emoji:'🥤', price:28, stock:5, avgSale:3.1, cost:22},
+  {id:'pepsi', name:'Pepsi 1L', emoji:'🥤', price:27, stock:38, avgSale:2.4, cost:21},
+  {id:'chipsy', name:'Chipsy', emoji:'🍟', price:10, stock:42, avgSale:8, cost:7},
+  {id:'juhayna', name:'لبن جهينة', emoji:'🥛', price:42, stock:9, avgSale:2, cost:34},
+  {id:'indomie', name:'Indomie', emoji:'🍜', price:12, stock:65, avgSale:5, cost:9},
+  {id:'ariel', name:'Ariel', emoji:'🧴', price:85, stock:14, avgSale:1, cost:68},
+  {id:'water', name:'Nestlé Water', emoji:'💧', price:7, stock:120, avgSale:12, cost:5},
+];
+
+let state = {
+  revenue: 8420,
+  profit: 1760,
+  txns: 3,
+  cart: {}, // id -> qty
+  saleCount: 0,
+};
+
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+/* ============================================================
+   HERO MINI CHART + TICKER
+   ============================================================ */
+(function heroChart(){
+  const bars = document.getElementById('hero-bars');
+  const heights = [40,55,35,70,60,85,95];
+  heights.forEach((h,i) => {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.height = '0%';
+    bars.appendChild(b);
+    setTimeout(()=>{ b.style.transition = 'height 1s cubic-bezier(.22,1,.36,1)'; b.style.height = h+'%'; }, 300 + i*80);
+  });
+})();
+
+(function heroTicker(){
+  const events = [
+    'تم بيع Pepsi 1L',
+    'المخزون: 4 قطع متبقية',
+    'تم تحصيل 120 جنيه من أحمد',
+    'اقتراح طلب جديد جاهز',
+    'تم بيع Coca-Cola 1L',
+  ];
+  const el = document.getElementById('hero-ticker');
+  let i = 0;
+  function next(){
+    el.innerHTML = `<span class="show">${events[i % events.length]}</span>`;
+    i++;
+  }
+  next();
+  setInterval(next, 2800);
+  // animate hero sales number slowly ticking
+  let heroSales = 8420;
+  setInterval(()=>{
+    heroSales += Math.floor(Math.random()*30);
+    document.getElementById('hero-sales').textContent = fmt(heroSales);
+  }, 4500);
+})();
+
+/* ============================================================
+   POS SIMULATION (rendered twice: marketing site + dashboard sales view)
+   ============================================================ */
+function stockTag(p){
+  const days = p.stock / p.avgSale;
+  if(days < 2) return {cls:'tag-critical', label:'حرج'};
+  if(days < 5) return {cls:'tag-low', label:'منخفض'};
+  return {cls:'tag-good', label:'جيد'};
+}
+
+function renderPOSGrid(gridId){
+  const grid = document.getElementById(gridId);
+  if(!grid) return;
+  grid.innerHTML = '';
+  PRODUCTS.forEach(p => {
+    const tile = document.createElement('div');
+    tile.className = 'pos-tile';
+    tile.dataset.id = p.id;
+    tile.innerHTML = `
+      <div class="pt-plus">+</div>
+      <div class="pt-emoji">${p.emoji}</div>
+      <div class="pt-name">${p.name}</div>
+      <div class="pt-price mono">${p.price} ج.م</div>
+      <div class="pt-stock mono">متبقي ${p.stock}</div>
+    `;
+    tile.addEventListener('click', () => addToCart(p.id, gridId));
+    grid.appendChild(tile);
+  });
+}
+
+function addToCart(id, gridId){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p.stock <= (state.cart[id]||0)){
+    showToast(`مفيش مخزون كفاية من ${p.name}`, true);
+    return;
+  }
+  state.cart[id] = (state.cart[id]||0) + 1;
+  const tile = document.querySelector(`#${gridId} [data-id="${id}"]`);
+  if(tile){ tile.classList.remove('flash'); void tile.offsetWidth; tile.classList.add('flash'); }
+  renderCart();
+}
+
+function renderCart(){
+  const ids = Object.keys(state.cart);
+  let total = 0;
+  const html = ids.length === 0
+    ? '<div class="pos-cart-empty">دوس على منتج عشان تضيفه للبيعة</div>'
+    : ids.map(id => {
+        const p = PRODUCTS.find(x=>x.id===id);
+        const qty = state.cart[id];
+        total += p.price * qty;
+        return `<div class="pos-cart-item">
+          <span class="ci-name">${p.emoji} ${p.name}</span>
+          <span class="ci-right"><span class="ci-qty mono">× ${qty}</span><span class="ci-price mono">${fmt(p.price*qty)} ج.م</span></span>
+        </div>`;
+      }).join('');
+  ['cart-items','cart-items-2'].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = html; });
+  ['cart-count','cart-count-2'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = `${ids.reduce((s,i)=>s+state.cart[i],0)} عناصر`; });
+  ['cart-total','cart-total-2'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = fmt(total)+' ج.م'; });
+}
+
+function clearCart(){
+  state.cart = {};
+  renderCart();
+}
+
+function completeSale(fromDash){
+  const ids = Object.keys(state.cart);
+  if(ids.length === 0){
+    showToast('السلة فاضية — دوس على منتج الأول', true);
+    return;
+  }
+  let saleTotal = 0, saleProfit = 0;
+  let lowStockProduct = null;
+  ids.forEach(id => {
+    const p = PRODUCTS.find(x=>x.id===id);
+    const qty = state.cart[id];
+    p.stock -= qty;
+    saleTotal += p.price * qty;
+    saleProfit += (p.price - p.cost) * qty;
+    if(p.stock <= 5 && p.stock >= 0) lowStockProduct = p;
+  });
+  state.revenue += saleTotal;
+  state.profit += saleProfit;
+  state.txns += 1;
+  state.saleCount += 1;
+  state.cart = {};
+
+  ['sim-revenue','sim-revenue-2'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent = fmt(state.revenue); });
+  ['sim-profit'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent = fmt(state.profit); });
+  ['sim-txns','sim-txns-2'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent = state.txns; });
+
+  renderCart();
+  renderPOSGrid('pos-product-grid');
+  renderPOSGrid('pos-product-grid-2');
+  renderInventory();
+  addActivity(`تم بيع ${ids.length} منتج${ids.length>1?'ات':''} — إجمالي ${fmt(saleTotal)} ج.م`, '💰');
+
+  showToast('تمت البيعة ✓');
+  if(lowStockProduct){
+    setTimeout(()=> showToast(`${lowStockProduct.name} متبقي منها ${lowStockProduct.stock} فقط`, true), 900);
+  }
+  if(state.saleCount === 10){
+    setTimeout(()=> showToast('🔥 المحل مولّع النهارده'), 1600);
+  }
+}
+
+renderPOSGrid('pos-product-grid');
+renderPOSGrid('pos-product-grid-2');
+renderCart();
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function showToast(msg, warn){
+  const zone = document.getElementById('toast-zone');
+  const t = document.createElement('div');
+  t.className = 'toast' + (warn ? ' warn' : '');
+  t.innerHTML = `<span class="t-icon">${warn ? '⚠️' : '✓'}</span><span>${msg}</span>`;
+  zone.appendChild(t);
+  requestAnimationFrame(()=> t.classList.add('show'));
+  setTimeout(()=>{
+    t.classList.remove('show');
+    setTimeout(()=> t.remove(), 400);
+  }, 3200);
+}
+
+/* ============================================================
+   INVENTORY TABLE
+   ============================================================ */
+function renderInventory(){
+  const rows = PRODUCTS.map(p => {
+    const days = (p.stock / p.avgSale);
+    const tag = stockTag(p);
+    const pct = Math.min(100, (days/14)*100);
+    const barColor = tag.cls === 'tag-critical' ? 'var(--red)' : tag.cls === 'tag-low' ? 'var(--amber)' : 'var(--green)';
+    return `<tr>
+      <td><div class="inv-prod"><span class="ip-dot" style="background:${barColor}"></span>${p.emoji} ${p.name}</div></td>
+      <td class="mono">${p.stock}</td>
+      <td class="mono">${p.avgSale}/يوم</td>
+      <td class="mono">${days.toFixed(1)} يوم <span class="inv-bar-track"><span class="inv-bar-fill" style="width:${pct}%; background:${barColor};"></span></span></td>
+      <td><span class="tag ${tag.cls}">${tag.label === 'حرج' ? 'اطلب دلوقتي' : tag.label === 'منخفض' ? 'قرب يخلص' : 'ممتاز'}</span></td>
+    </tr>`;
+  }).join('');
+  ['inv-table-body','inv-table-body-2'].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = rows; });
+}
+renderInventory();
+
+/* ============================================================
+   AI SUGGESTION
+   ============================================================ */
+function approveAiOrder(){
+  document.getElementById('ai-flow-anim').classList.add('show');
+  document.getElementById('ai-approve-btn').textContent = 'تم إرسال الطلب ✓';
+  document.getElementById('ai-approve-btn').style.opacity = '0.6';
+  document.getElementById('ai-approve-btn').onclick = null;
+  addActivity('طلب #MHL-2842 تم إرساله للموزع', '📦');
+  setTimeout(()=> showToast('تم إرسال الطلب للموزع ✓'), 400);
+}
+function adjustAiQty(){ showToast('تقدر تعدّل الكمية من شاشة الطلبات'); }
+function dismissAi(){ showToast('تم تجاهل الاقتراح'); }
+
+/* ============================================================
+   ANALYTICS BAR CHARTS
+   ============================================================ */
+function renderBarChart(elId){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const days = [{l:'سبت',v:7200},{l:'أحد',v:8100},{l:'اثنين',v:6800},{l:'ثلاثاء',v:9200},{l:'أربعاء',v:10100},{l:'خميس',v:8900},{l:'جمعة',v:11300}];
+  const max = Math.max(...days.map(d=>d.v));
+  el.innerHTML = days.map(d => `
+    <div class="bar-col">
+      <div class="bc-bar" style="height:0%;" data-h="${(d.v/max*100)}"><span class="bc-val mono">${(d.v/1000).toFixed(1)}K</span></div>
+      <div class="bc-label">${d.l}</div>
+    </div>
+  `).join('');
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      el.querySelectorAll('.bc-bar').forEach(b => { b.style.height = b.dataset.h + '%'; });
+    }, 100);
+  });
+}
+renderBarChart('analytics-bars');
+
+/* observe when analytics/dash bars enter view to trigger */
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      renderBarChart(e.target.id);
+      barObserver.unobserve(e.target);
+    }
+  });
+}, {threshold:0.3});
+['analytics-bars','dash-bars','dash-bars-2'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) barObserver.observe(el);
+});
+
+/* ============================================================
+   IMPACT NUMBER COUNTERS
+   ============================================================ */
+const impactObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = el.dataset.count.includes('.');
+      let cur = 0;
+      const step = target / 40;
+      const interval = setInterval(()=>{
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(interval); }
+        el.textContent = (isDecimal ? cur.toFixed(1) : Math.round(cur).toLocaleString('en-US')) + suffix;
+      }, 30);
+      impactObserver.unobserve(el);
+    }
+  });
+}, {threshold:0.5});
+document.querySelectorAll('.impact-num').forEach(el => impactObserver.observe(el));
+
+/* ============================================================
+   FLYWHEEL BUILD
+   ============================================================ */
+(function buildFlywheel(){
+  const wheel = document.getElementById('flywheel');
+  const nodes = ['تجار', 'بيانات بيع', 'بيانات مخزون', 'توقع الطلب', 'طلبات للموزعين', 'توافر أفضل', 'تجار جدد'];
+  const r = 42; // percent radius
+  nodes.forEach((label, i) => {
+    const angle = (i / nodes.length) * 2 * Math.PI - Math.PI/2;
+    const x = 50 + r * Math.cos(angle);
+    const y = 50 + r * Math.sin(angle);
+    const node = document.createElement('div');
+    node.className = 'fw-node';
+    node.style.top = y + '%';
+    node.style.left = x + '%';
+    node.textContent = label;
+    wheel.appendChild(node);
+  });
+})();
+
+/* ============================================================
+   ACTIVITY FEED
+   ============================================================ */
+const activityLog = [
+  {t:'منذ دقيقة', txt:'تم بيع 2 × Coca-Cola', icon:'🥤'},
+  {t:'منذ 4 دقائق', txt:'تم تسجيل دفعة 100 جنيه من أحمد', icon:'💵'},
+  {t:'منذ 12 دقيقة', txt:'Pepsi 1L وصل للحد الأدنى', icon:'⚠️'},
+  {t:'منذ 19 دقيقة', txt:'طلب #MHL-2841 تم قبوله بواسطة موزع النور', icon:'📦'},
+  {t:'منذ 37 دقيقة', txt:'تم تحديث المخزون', icon:'🔄'},
+];
+function renderActivity(){
+  const el = document.getElementById('activity-feed');
+  if(!el) return;
+  el.innerHTML = activityLog.map(a => `
+    <div class="activity-item"><span class="act-icon">${a.icon}</span><div><div class="act-text">${a.txt}</div><div class="act-time">${a.t}</div></div></div>
+  `).join('');
+}
+function addActivity(txt, icon){
+  activityLog.unshift({t:'الآن', txt, icon: icon||'●'});
+  activityLog.length = Math.min(activityLog.length, 8);
+  renderActivity();
+  const el = document.getElementById('activity-feed');
+  if(el && el.firstElementChild) el.firstElementChild.classList.add('enter');
+}
+renderActivity();
+
+/* ============================================================
+   MAP MOVING DOT — reroute periodically
+   ============================================================ */
+(function mapReroute(){
+  const paths = [
+    'M330,120 L200,160',
+    'M580,130 L480,200',
+    'M480,340 L380,290',
+    'M130,90 L200,160'
+  ];
+  const anim = document.querySelector('#map-moving-dot animateMotion');
+  let i = 0;
+  if(!anim) return;
+  setInterval(()=>{
+    i = (i+1) % paths.length;
+    anim.setAttribute('path', paths[i]);
+  }, 5000);
+})();
+
+/* ============================================================
+   DEMO LOGIN MODAL
+   ============================================================ */
+function openDemoLogin(){ document.getElementById('demo-login-overlay').classList.add('open'); }
+function closeDemoLogin(){ document.getElementById('demo-login-overlay').classList.remove('open'); }
+
+function enterDemo(role){
+  closeDemoLogin();
+  document.getElementById('marketing-site').style.display = 'none';
+  document.getElementById('demo-app').classList.add('active');
+  document.getElementById('mobile-bottom-nav').style.display = window.innerWidth <= 820 ? 'flex' : 'none';
+  window.scrollTo(0,0);
+  document.body.style.overflow = 'auto';
+  showToast(role === 'merchant' ? 'أهلاً بيك يا معلم 👋' : 'أهلاً بيك — لوحة الموزع جاهزة 📦');
+  renderInventory();
+  setTimeout(()=> renderBarChart('dash-bars'), 200);
+}
+function exitDemo(){
+  document.getElementById('demo-app').classList.remove('active');
+  document.getElementById('marketing-site').style.display = 'block';
+  document.getElementById('mobile-bottom-nav').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+/* dashboard sidebar nav switching */
+document.querySelectorAll('.dash-nav-item[data-view]').forEach(item => {
+  item.addEventListener('click', () => switchDashView(item.dataset.view));
+});
+document.querySelectorAll('.mbn-item[data-view]').forEach(item => {
+  item.addEventListener('click', () => switchDashView(item.dataset.view));
+});
+function switchDashView(view){
+  document.querySelectorAll('.dash-view').forEach(v => v.style.display = 'none');
+  const target = document.getElementById('view-'+view);
+  if(target) target.style.display = 'block';
+  document.querySelectorAll('.dash-nav-item[data-view]').forEach(i => i.classList.toggle('active', i.dataset.view === view));
+  document.querySelectorAll('.mbn-item[data-view]').forEach(i => i.classList.toggle('active', i.dataset.view === view));
+  if(view === 'analytics') setTimeout(()=>renderBarChart('dash-bars-2'), 100);
+  if(view === 'credit') renderCreditList2();
+  if(view === 'home') setTimeout(()=>renderBarChart('dash-bars'), 100);
+}
+window.addEventListener('resize', ()=>{
+  if(document.getElementById('demo-app').classList.contains('active')){
+    document.getElementById('mobile-bottom-nav').style.display = window.innerWidth <= 820 ? 'flex' : 'none';
+  }
+});
+
+function renderCreditList2(){
+  const el = document.getElementById('credit-list-2');
+  if(!el || el.dataset.done) return;
+  el.dataset.done = '1';
+  el.innerHTML = `
+    <div class="customer-row"><div class="customer-left"><div class="cust-avatar">أ</div><div><div class="cust-name">أحمد محمد</div><div class="cust-due">مستحق 12 أغسطس</div></div></div><div class="cust-amount mono">320 ج.م</div></div>
+    <div class="customer-row"><div class="customer-left"><div class="cust-avatar">ح</div><div><div class="cust-name">عم حسن</div><div class="cust-due">عميل دائم</div></div></div><div class="cust-amount mono">175 ج.م</div></div>
+    <div class="customer-row"><div class="customer-left"><div class="cust-avatar">م</div><div><div class="cust-name">محمد علي</div><div class="cust-due">مستحق النهاردة</div></div></div><div class="cust-amount mono">640 ج.م</div></div>
+  `;
+}
+
+/* ============================================================
+   INCOMING ORDERS (distributor marketing section)
+   ============================================================ */
+(function renderIncoming(){
+  const orders = [
+    {name:'سوبر ماركت البركة', dist:'2.1 km', items:12, price:2845, due:'النهاردة'},
+    {name:'مكة ماركت', dist:'3.4 km', items:8, price:1920, due:'النهاردة'},
+    {name:'النور ماركت', dist:'1.6 km', items:15, price:3410, due:'بكرة'},
+  ];
+  const el = document.getElementById('incoming-orders-list');
+  el.innerHTML = orders.map(o => `
+    <div class="incoming-order">
+      <div class="io-left">
+        <span class="io-icon">🏪</span>
+        <div><div class="io-name" style="color:var(--paper);">${o.name}</div><div class="io-meta">${o.dist} · ${o.items} items</div></div>
+      </div>
+      <div class="io-right">
+        <span class="io-price" style="color:var(--lime);">${fmt(o.price)} ج.م</span>
+        <span style="font-size:12px; color:rgba(247,245,239,0.4); font-weight:600;">${o.due}</span>
+        <div class="io-actions">
+          <button class="btn btn-green btn-sm" onclick="acceptOrder(this)">قبول</button>
+          <button class="btn btn-ghost btn-sm" style="color:rgba(247,245,239,0.6); border-color:rgba(247,245,239,0.2);">رفض</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+})();
+function acceptOrder(btn){
+  btn.textContent = 'تم القبول ✓';
+  btn.style.opacity = '0.6';
+  btn.onclick = null;
+  showToast('تم قبول الطلب ✓');
+}
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+const cmdkCommands = [
+  {label:'تسجيل بيعة', icon:'M12 5v14M5 12h14', action:()=>switchToView('sales')},
+  {label:'إضافة منتج', icon:'M12 5v14M5 12h14', action:()=>showToast('شاشة إضافة منتج (ديمو)')},
+  {label:'إنشاء طلب', icon:'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2', action:()=>switchToView('dist')},
+  {label:'إضافة شك', icon:'M12 5v14M5 12h14', action:()=>switchToView('credit')},
+  {label:'فتح التقارير', icon:'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z', action:()=>switchToView('reports')},
+  {label:'المخزون', icon:'M20 12V8H6a2 2 0 010-4h12v4', action:()=>switchToView('inv')},
+  {label:'التحليلات', icon:'M18 20V10M12 20V4M6 20v-6', action:()=>switchToView('analytics')},
+];
+function switchToView(v){
+  if(!document.getElementById('demo-app').classList.contains('active')){
+    enterDemo('merchant');
+  }
+  closeCmdk();
+  switchDashView(v);
+}
+function renderCmdkList(filter){
+  const list = document.getElementById('cmdk-list');
+  const f = (filter||'').trim();
+  const filtered = cmdkCommands.filter(c => c.label.includes(f));
+  list.innerHTML = filtered.map((c,i) => `
+    <div class="cmdk-item ${i===0?'sel':''}" data-idx="${i}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${c.icon}"/></svg>
+      ${c.label}
+    </div>
+  `).join('') || '<div style="padding:20px; text-align:center; color:var(--ink-soft); font-size:13.5px;">مفيش نتائج</div>';
+  list.querySelectorAll('.cmdk-item').forEach(item => {
+    item.addEventListener('click', () => filtered[+item.dataset.idx].action());
+  });
+}
+function openCmdk(){
+  document.getElementById('cmdk-overlay').classList.add('open');
+  const input = document.getElementById('cmdk-input');
+  input.value = '';
+  renderCmdkList('');
+  setTimeout(()=>input.focus(), 50);
+}
+function closeCmdk(){ document.getElementById('cmdk-overlay').classList.remove('open'); }
+document.getElementById('cmdk-input').addEventListener('input', (e)=> renderCmdkList(e.target.value));
+document.addEventListener('keydown', (e)=>{
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+    e.preventDefault();
+    const overlay = document.getElementById('cmdk-overlay');
+    overlay.classList.contains('open') ? closeCmdk() : openCmdk();
+  }
+  if(e.key === 'Escape'){ closeCmdk(); closeDemoLogin(); }
+});
+
+/* ============================================================
+   NAV SMOOTH SCROLL (close mobile stuff if any)
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    const id = this.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
